@@ -78,20 +78,20 @@ svg .accent{fill:var(--accent)}
 @page{size:A4;margin:10mm 11mm}
 @media print{
   :root{--bg:#fff;--paper:#fff;--ink:#1b1c1f;--sub:#55575e;--muted:#8a8c93;--line:#e2e0da;--soft:#f3f5fb;--accent:#2b54c9;--accent-soft:#e7edfb}
-  body{font-size:10.9px;line-height:1.45;background:#fff}
+  body{font-size:11px;line-height:1.5;background:#fff}
   .page{max-width:none;margin:0;padding:0;border:0;border-radius:0}
   header .eyebrow{font-size:11px}
   h1{font-size:20px;margin:2px 0 2px} header .lede{font-size:12.4px;margin:0 0 4px} header .meta{font-size:11px}
   h2{font-size:13.2px;margin:8px 0 3px;padding-top:6px}
   h3{font-size:12.2px;margin:7px 0 2px}
   p{margin:4px 0} ul{margin:3px 0;padding-left:18px} li{margin:1px 0}
-  .note{font-size:11px}
-  .summary{margin:8px 0 2px;padding:8px 11px;font-size:11.4px}
+  .note{font-size:10.5px}
+  .summary{margin:8px 0 2px;padding:8px 11px;font-size:11px}
   .kpis{margin:7px 0 0;gap:7px} .kpi{padding:6px 9px} .kpi .v{font-size:16px} .kpi .l{font-size:10.6px}
-  table{font-size:10.4px;margin:5px 0} th,td{padding:2px 6px}
-  .rules{margin:6px 0;gap:7px} .rule{font-size:11px;padding:5px 9px} .rule b{font-size:11.6px}
-  figure{margin:4px auto 0;width:74%} figcaption{font-size:10.4px;margin-top:2px}
-  .closing{margin-top:10px;padding:8px 11px;font-size:11.4px}
+  table{font-size:10.5px;margin:5px 0} th,td{padding:2px 6px}
+  .rules{margin:6px 0;gap:7px} .rule{font-size:10.5px;padding:5px 9px} .rule b{font-size:11px}
+  figure{margin:4px auto 0;width:72%} figcaption{font-size:10.4px;margin-top:2px}
+  .closing{margin-top:10px;padding:8px 11px;font-size:11px}
   table,figure,.rules,.kpis,.closing,tr{break-inside:avoid}
   h2,h3{break-after:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -109,7 +109,7 @@ svg .accent{fill:var(--accent)}
 </header>
 
 <section class="summary">
-  <b>한 줄 요약.</b> 내 기획서를 쓰는 첫 사용자는 개발자였다. 그들의 문의에서 "어느 문서가 맞는지 모른다"는 문제를 찾아, 흩어진 기획을 하나의 기준 문서로 모았다. 답이 비어 있던 1,241곳을 직접 결정해 채웠고, AI가 고친 내용은 다른 AI가 반드시 다시 보게 해 결함을 반영 전에 걸렀다.
+  <b>한 줄 요약.</b> 내 기획서를 쓰는 첫 사용자는 개발자였다. 그들의 문의에서 "어느 문서가 맞는지 모른다"는 문제를 찾아, 흩어진 기획을 하나의 기준 문서로 모았다. 답이 비어 있던 1,241곳을 직접 결정해 채웠고, AI가 고친 내용은 다른 AI가 반드시 다시 보게 해 결함을 반영 전에 걸렀다. <b>광고 실무의 반복 업무도 같은 구조라고 보고, 모비데이즈에서는 광고 실무자의 하루에서 출발하고 싶다.</b>
   <div class="kpis">
     <div class="kpi"><div class="v">1,241 <small>→</small> 0</div><div class="l">답이 정해지지 않은 빈칸<br>직접 결정해 한 달 만에 모두 채움</div></div>
     <div class="kpi"><div class="v">416<small> / 421건</small></div><div class="l">3개월간 개발 문의에<br>기준 문서의 근거를 붙여 회신</div></div>
@@ -132,18 +132,18 @@ svg .accent{fill:var(--accent)}
   <tr><td class="pick"><b>개발자가 쓰는 도구(Git)에 텍스트 문서로 기준을 하나만 두기</b></td><td class="pick"><b>선택.</b> 바뀐 이력이 자동으로 남고, 개발이 코드와 같은 곳에서 최신본을 가져가며, AI가 읽고 고치기 쉽다</td></tr>
 </table></div>
 <p>회의에서 팀 전체가 이 방식에 합의했다. 사용자인 개발자들도 <b>"기획이 Git에 텍스트로 있으면 AI로 코딩할 때 기획과 대조하기가 훨씬 빠르고 쉬워진다"</b>며 반겼다.</p>
-<div class="tbl"><table>
-  <tr><th style="width:36%">감수한 것</th><th>푼 방법</th></tr>
-  <tr><td>Git이 낯선 디자인·기획 직군에게는 새 도구가 불편했다</td><td>팀장님의 짧은 AI 활용 세션으로 시작하고, 나머지는 각자 AI에게 직접 물어 해결했다. 도구가 서툴러도 큰 문제로 번지지 않게 자동 점검과 반영 전 검수라는 안전장치를 먼저 세웠다</td></tr>
-  <tr><td>옮기는 과정에서 빠지거나 잘못 해석된 항목을 누가 확인하고 책임질지</td><td>정책 문서를 맡아 온 내가 책임지고, 직접 판단해 기준을 바로잡고 다시 세웠다</td></tr>
-</table></div>
 
 <div class="rules">
   <div class="rule"><b>원칙 1. 값은 한 곳에만</b>값은 기준 문서 한 곳에만 쓰고, 다른 문서는 그곳을 가리키기만 한다.</div>
   <div class="rule"><b>원칙 2. 문서는 AI에게 지시해 고친다</b>사람이 직접 타이핑하지 않으니 형식이 늘 일정하고, AI가 다시 읽기에도 알맞다.</div>
 </div>
 <p>오류가 생겨도 Git에 남은 변경 기록으로 원인을 찾으면 되니, 누구의 실수인지 따지기보다 어디서 생겼는지를 보게 됐다.</p>
-<p class="note">AI로 일하는 방식은 팀에 먼저 도입한 팀장님에게 배웠다. 짧은 기간에 익혀서 기획 문서와 QA에 맞게 바꿔 적용했다.</p>
+
+<div class="tbl"><table>
+  <tr><th style="width:36%">감수한 것</th><th>푼 방법</th></tr>
+  <tr><td>Git이 낯선 디자인·기획 직군에게는 새 도구가 불편했다</td><td>팀장님의 짧은 AI 활용 세션으로 시작하고, 나머지는 각자 AI에게 직접 물어 해결했다. 도구가 서툴러 생긴 실수는 자동 점검과 반영 전 검수로 걸러, 큰 문제로 번지지 않게 했다</td></tr>
+  <tr><td>옮기는 과정에서 빠지거나 잘못 해석된 항목을 누가 확인하고 책임질지</td><td>정책 문서를 맡아 온 내가 책임지고, 직접 판단해 기준을 바로잡고 다시 세웠다</td></tr>
+</table></div>
 
 <figure>
 <svg viewBox="0 0 760 300" role="img" aria-label="해결 구조: 흩어진 문서 네 곳이 기준 문서 하나로 모이고, 반영 전 검증을 거쳐 개발, 디자인, QA, 흐름도로 이어진다">
@@ -170,13 +170,13 @@ svg .accent{fill:var(--accent)}
   <text x="380" y="74" font-size="15" font-weight="800" text-anchor="middle">기준 문서 (Git · 텍스트)</text>
   <text x="380" y="98" font-size="12.5" text-anchor="middle">① 값은 한 곳에만 · 나머지는 가리키기</text>
   <text x="380" y="118" font-size="12.5" text-anchor="middle">② 사람이 타이핑하지 않고 AI에게 지시해 고침</text>
-  <text x="380" y="138" font-size="12.5" text-anchor="middle">변경 기록이 모두 남음</text>
+  <text x="380" y="138" font-size="12.5" text-anchor="middle">Git에 변경 기록이 모두 남음</text>
   <text x="380" y="166" font-size="12.5" font-weight="700" text-anchor="middle" class="accent">빈칸 1,241곳 → 0곳</text>
 
   <rect class="gate" x="250" y="204" width="260" height="70" rx="10"/>
   <text x="380" y="226" font-size="12.5" font-weight="700" text-anchor="middle" class="accent">반영 전 검증</text>
   <text x="380" y="246" font-size="12" text-anchor="middle">용어집 · 옛 내용 점검 도구</text>
-  <text x="380" y="263" font-size="12" text-anchor="middle">작성에 참여하지 않은 별도 AI 검수</text>
+  <text x="380" y="263" font-size="12" text-anchor="middle">작성에 참여하지 않은 다른 AI 검수</text>
   <path class="arrow-a" d="M380,184 L380,202" marker-end="url(#aha)"/>
 
   <g font-size="13">
@@ -194,6 +194,7 @@ svg .accent{fill:var(--accent)}
 </figure>
 
 <h2><span class="n">3</span>내가 직접 한 일</h2>
+<p class="note">AI로 일하는 방식은 팀에 먼저 도입한 팀장님에게 배웠다. 짧은 기간에 익혀서 기획 문서와 QA에 맞게 바꿔 적용했다.</p>
 <h3>① 기준 문서로 옮기고 빈칸 채우기</h3>
 <ul>
   <li>흩어진 정책을 2주 만에 텍스트 정책서로 옮기고, 출시 4일 전 이것을 기준 문서로 선언했다.</li>
@@ -205,7 +206,7 @@ svg .accent{fill:var(--accent)}
   <li>화면 약 300개의 명세와 정책서를 운영하며, 개발 문의마다 기준 문서의 근거를 붙여 답했다.</li>
   <li>개발에 묻기 전에, 개발 코드를 수정 권한 없이 열어 실제로 어떻게 만들어졌는지 먼저 확인했다.</li>
   <li>QA도 기준 문서 위에서 돌게 직접 설계하고 연결했다. 기획서에서 QA 시나리오가 자동으로 만들어지고, 개발 완료 알림이 오면 연결된 실제 기기에서 AI가 그 시나리오대로 검증한다. 결과는 사람이 확인한 뒤에만 개발에 전달했다.</li>
-  <li>디자인 값도 디자인 기준 문서를 가리키게 했다.</li>
+  <li>디자인 값은 디자인 기준 문서를 가리키게 했다.</li>
 </ul>
 <h3>③ 퀴즈 콘텐츠 검수</h3>
 <ul>
@@ -213,12 +214,12 @@ svg .accent{fill:var(--accent)}
   <li>이후 새로 만든 문항은 Claude와 Codex가 서로 모르게 풀어 보게 하는 블라인드 검수를 거쳤다. 이 검수에서 지적된 127문항 중 126문항을 고쳤다.</li>
 </ul>
 <h3>④ 빨라지면서 생긴 문제와 해결</h3>
-<div class="tbl"><table>
-  <tr><th style="width:20%">문제</th><th style="width:36%">실제로 생긴 일</th><th>해결</th></tr>
-  <tr><td><b>같은 단어, 다른 뜻</b></td><td>한 단어가 두 뜻으로 쓰여 개발 문의에서 해석이 갈렸다</td><td><b>용어집</b>을 만들어 개발과 기획이 같은 이름을 쓰게 했다</td></tr>
-  <tr><td><b>한 곳만 고치고 나머지는 그대로</b></td><td>다른 문서에 옛 내용이 남았다. 사후 검수에서 나온 결함의 절반 이상이 이 문제였다</td><td>옛 값과 끊어진 연결을 찾는 <b>점검 도구</b>를 만들어 문서를 고칠 때마다 자동으로 돌렸다</td></tr>
-  <tr><td><b>흐름도가 문서를 못 따라감</b></td><td>사람이 그린 흐름도가 기획 변경을 따라가지 못해 버려졌다</td><td>명세의 "다음 화면" 표에서 <b>흐름도가 자동으로 그려지게</b> 했다. 표와 그림이 어긋나면 반영되지 않는다</td></tr>
-</table></div>
+<p>AI로 많은 문서를 빠르게 고치자 새 문제 세 가지가 생겼고, 각각 장치를 만들어 막았다.</p>
+<ul>
+  <li><b>같은 단어가 두 뜻으로 쓰여</b> 개발 문의에서 해석이 갈렸다 → <b>용어집</b>으로 개발과 기획이 같은 이름을 쓰게 했다.</li>
+  <li><b>한 곳만 고치고 다른 문서에 옛 내용이 남았다.</b> 사후 검수에서 나온 결함의 절반 이상이 이 문제였다 → 문서를 고칠 때마다 자동으로 도는 <b>점검 도구</b>를 만들었다.</li>
+  <li><b>사람이 그린 흐름도가 기획 변경을 따라가지 못해</b> 버려졌다 → 명세의 "다음 화면" 표에서 <b>흐름도가 자동으로 그려지게</b> 했다. 표와 그림이 어긋나면 반영되지 않는다.</li>
+</ul>
 
 <h2><span class="n">4</span>AI는 어디에 썼고, 결과를 어떻게 확인했나</h2>
 <ul>
@@ -229,21 +230,22 @@ svg .accent{fill:var(--accent)}
 <div class="tbl"><table>
   <tr><th style="width:30%">AI가 낸 결과</th><th style="width:30%">내가 던진 확인 질문</th><th>결과</th></tr>
   <tr><td>문서 사이의 모순을 "원래 그런 규칙"이라고 적고 넘어가려 함</td><td>정말 의도된 규칙인가, 문서끼리 어긋난 것인가?</td><td><b>모순은 적어 두지 말고 고친다</b>는 규칙을 세움</td></tr>
-  <tr><td>답이 정해지지 않은 빈칸 1,241곳</td><td>실제로 개발을 막는 자리인가?</td><td>하나씩 열어 확인한 뒤 직접 결정</td></tr>
+  <tr><td>답이 정해지지 않은 빈칸 목록</td><td>실제로 개발을 막는 자리인가?</td><td>하나씩 열어 확인한 뒤 직접 결정</td></tr>
   <tr><td>AI가 고친 문서</td><td>같은 AI가 스스로 점검하면 같은 실수를 놓치지 않나?</td><td>작성에 참여하지 않은 다른 AI가 반드시 다시 보게 함. 7주간 255건 중 <b>약 30%에서 심각한 결함을 반영 전에 발견</b>해, 빼놓을 수 없는 절차로 만듦</td></tr>
   <tr><td>퀴즈 문항</td><td>한 AI의 판단만 믿어도 되나?</td><td>Claude와 Codex가 서로 모르게 풀어 비교</td></tr>
 </table></div>
 
 <h2><span class="n">5</span>결과</h2>
 <div class="tbl"><table>
-  <tr><th style="width:18%">결과</th><th style="width:36%">전</th><th>후</th></tr>
-  <tr><td><b>개발 문의</b></td><td>답이 왔는지조차 서로 확인할 수 없음</td><td>모든 문의를 기록. 3개월간 <b>421건 중 416건</b>에 근거를 붙여 답함</td></tr>
-  <tr><td><b>답 없는 빈칸</b></td><td>1,241곳</td><td>한 달 만에 <b>0곳</b></td></tr>
-  <tr><td><b>반영 전 결함</b></td><td>반영한 뒤에야 발견</td><td>다른 AI의 검수로 반영 전에 발견</td></tr>
+  <tr><th style="width:16%">결과</th><th style="width:38%">전</th><th>후</th></tr>
   <tr><td><b>출시</b></td><td>일정이 한 달 밀릴 수 있다는 의견</td><td>출시에 필요한 빈칸부터 채워, 팀은 <b>목표일에 출시</b></td></tr>
+  <tr><td><b>기획 문의</b></td><td>하루 약 14건 (10월 중순, 개발이 2주에 300건 넘는 작업을 처리하던 때)</td><td>다음 2주 하루 <b>약 3건</b>. 작업 100건당으로도 45건 → 12건</td></tr>
+  <tr><td><b>문의 처리</b></td><td>답이 왔는지조차 서로 확인할 수 없음</td><td>모든 문의를 기록. 3개월간 <b>421건 중 416건</b>에 근거를 붙여 답함</td></tr>
+  <tr><td><b>답 없는 빈칸</b></td><td>1,241곳</td><td>한 달 만에 <b>0곳</b></td></tr>
+  <tr><td><b>반영 전 결함</b></td><td>반영한 뒤에야 발견</td><td>다른 AI의 검수로 <b>약 30%</b>에서 반영 전에 발견</td></tr>
 </table></div>
 <ul>
-  <li><b>문서 체계가 자리 잡으면서 기획 문의가 줄었다.</b> 개발이 2주 동안 300건 넘는 작업을 처리하던 10월 중순에는 기획 문의가 하루 약 14건이었고, 다음 2주에는 약 3건이었다. 출시 직후라 다른 요인도 섞여 있지만, 작업 100건당으로 봐도 45건에서 12건으로 줄었다.</li>
+  <li>기획 문의가 줄어든 데는 출시 직후라는 다른 요인도 섞여 있다. 그래도 작업량을 감안해도 줄었다.</li>
   <li><b>속도는 재지 않았다.</b> 더 빨라졌다는 체감은 있지만 전후 시간을 잰 기록이 없어 숫자로 말하지 않는다.</li>
 </ul>
 
