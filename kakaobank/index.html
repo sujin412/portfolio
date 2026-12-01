@@ -73,10 +73,10 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .map em{position:absolute;left:10px;bottom:6px;font-style:normal;font-size:10px;color:#777;z-index:1}
 
 /* AI 제안 알약 (실제: 모임통장 "밀린 회비 바로 납부할까요?", 홈 AI 칩) */
-.aipill{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:10px 16px 10px 12px;font-size:14.5px;font-weight:700;color:var(--k);box-shadow:0 2px 16px rgba(110,140,255,.28),0 0 0 1px rgba(0,0,0,.04);margin-top:14px}
+.aipill{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:9px 15px 9px 12px;font-size:14px;font-weight:600;color:var(--k);border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.05);margin-top:20px}
 .aipill.sm{font-size:13.5px;padding:8px 14px 8px 10px;margin:4px 0 6px}
-.spark{width:18px;height:18px;flex:none}
-.ai-wait{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13.5px;color:var(--h)}
+.spark{width:16px;height:16px;flex:none}
+.ai-wait{display:inline-flex;align-items:center;gap:7px;margin-top:20px;font-size:13.5px;color:var(--h)}
 .ai-wait .spark{animation:spin 1.2s linear infinite}
 
 /* 나눠 받기 (회색 상자 + 라벨-값 줄) */
@@ -109,8 +109,8 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .tx .am b.in{color:var(--in)}
 .tx .am small{font-size:12.5px;color:var(--h)}
 .tx .am small.mine{color:var(--l)}
-.grp{background:var(--box);border-radius:12px;padding:2px 12px 8px;margin:0 -12px}
-.sub{display:flex;justify-content:space-between;font-size:13px;color:var(--l);padding:3px 0}
+.grp{padding-bottom:6px}
+.sub{display:flex;justify-content:space-between;font-size:13px;color:var(--l);padding:3px 0 3px 12px}
 .sub span:last-child{color:var(--in)}
 
 /* 송금 */
@@ -136,7 +136,8 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .adslot:after{content:"i";position:absolute;right:10px;top:8px;width:16px;height:16px;border:1px solid #BBB;border-radius:50%;font-size:10px;display:grid;place-items:center;color:#999}
 
 /* 바텀시트·대화상자 */
-.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:5}
+.sheet,.dialog{z-index:6}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:12px 20px 22px}
 .sheet:before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:#DDD;margin:0 auto 18px}
 .sheet h3{font-size:18px;font-weight:700;line-height:1.4}
@@ -254,14 +255,13 @@ const detailFoot = (to) => `<div class="foot"><button class="btn navy share-i"><
 const aiWait = () => `<div class="ai-wait" data-ai>${spark()}이 거래를 살펴보고 있어요</div>`;
 
 // 장면 1: 식당 카드 결제 상세 (실제 카드 결제 상세 순서)
-// tags: 제목 위 해시태그, mid: 메모 줄 아래, share: 나눠 받기 상자, btn: [1/N 빵나누기] 자리
+// tags: 제목 위 해시태그, mid: [1/N 빵나누기] 바로 위 (AI 알약 자리), share: 나눠 받기 상자, btn: [1/N 빵나누기] 자리
 const dinnerPage = ({ tags = '', mid = '', share = '', btn = '' } = {}) => `
   <div class="page">${status()}
     <div class="body dt">
       <div class="dt-tag"><b>#체크카드</b>${tags}</div>
       <h2>화로상회 판교점</h2>
       <div class="memo-line">메모할 수 있어요 (최대 20자) ✎</div>
-      ${mid}
       <div class="hr"></div>
       <div class="r"><span>거래시간</span><span>2026.12.05 19:42:10</span></div>
       <div class="r"><span>거래구분</span><span>체크카드결제</span></div>
@@ -272,6 +272,7 @@ const dinnerPage = ({ tags = '', mid = '', share = '', btn = '' } = {}) => `
       <div class="r"><span>주소</span><span>경기 성남시 분당구 판교역로 ○○</span></div>
       ${share}
       <div class="lrow">\`화로상회 판교점\` 검색하기</div>
+      ${mid}
       ${btn || `<button class="obtn">1/N 빵나누기</button>`}
       <div class="map"><i></i><em>kakao</em></div>
     </div>
@@ -279,7 +280,7 @@ const dinnerPage = ({ tags = '', mid = '', share = '', btn = '' } = {}) => `
   </div>`;
 
 const amountPage = (to) => `
-  <div class="page">${status()}${bar('김○○', '카카오뱅크 ··4321', '‹', '취소')}
+  <div class="page">${status()}${bar('김무지', '카카오뱅크 ··4321', '‹', '취소')}
     <div class="body">
       <div class="amount"><b>550,000원</b><small>55만원</small></div>
       <div class="sel"><span>생활통장 ··1234</span><span>⌄</span></div>
@@ -291,7 +292,7 @@ const amountPage = (to) => `
 const donePage = (middle, to) => `
   <div class="page">${status()}
     <div class="body" style="display:flex;flex-direction:column">
-      <div class="done"><div class="ok pop-in">✓</div><h2 class="rise d1">김○○님에게<br><em>550,000원</em> 보냈어요</h2><div class="acct2 rise d1">카카오뱅크 ··4321 ›</div></div>
+      <div class="done"><div class="ok pop-in">✓</div><h2 class="rise d1">김무지님에게<br><em>550,000원</em> 보냈어요</h2><div class="acct2 rise d1">카카오뱅크 ··4321 ›</div></div>
       <div class="center">${middle}</div>
     </div>
     <div class="adslot">광고 자리 · 지금 그대로 둠</div>
@@ -331,21 +332,21 @@ const S = {
           ${restRows}`),
         note: ['어젯밤 결제한 식당 거래를 누른다', '지금 앱과 같다. 거래내역에는 아이콘 없이 이름, 시간, 해시태그, 금액, 잔액만 있다', '거래 상세가 열린다', '사용자가 이미 궁금해서 여는 화면에서 돕는다. 거래내역 목록에는 끼어들지 않는다'] },
       d1: { anim: 'up', ai: 'd1', html: () => dinnerPage({ mid: aiWait() }),
-        note: ['아무것도 누르지 않는다', '상세가 0.3초 동안 아래에서 올라온다(지금 앱과 같은 방식, 녹화로 잰 값). 메모 줄 아래에서 AI가 0.9초 동안 결제를 살펴본 뒤, 흰 알약이 0.24초 동안 떠오른다', '"여럿이 함께 드셨나요?" 알약 하나', '[1/N 빵나누기] 버튼은 지금도 이 화면에 늘 있다. 없는 것은 "지금이 그 버튼이 필요한 순간"이라고 알아채는 일이다. 알약은 모임통장의 "밀린 회비 바로 납부할까요?"와 같은 모양이라 새 자리를 만들지 않는다'] },
+        note: ['아무것도 누르지 않는다', '상세가 0.3초 동안 아래에서 올라온다(지금 앱과 같은 방식, 녹화로 잰 값). [1/N 빵나누기] 버튼 바로 위에서 AI가 0.9초 동안 결제를 살펴본 뒤, 흰 알약이 0.24초 동안 떠오른다', '"여럿이 함께 드셨나요?" 알약 하나', '[1/N 빵나누기] 버튼은 지금도 이 화면에 늘 있다. 없는 것은 "지금이 그 버튼이 필요한 순간"이라고 알아채는 일이다. 알약은 모임통장의 "밀린 회비 바로 납부할까요?"와 같은 모양이라 새 자리를 만들지 않는다'] },
       d1s: { anim: 'sheet', html: () => dinnerPage({ mid: `<div class="aipill">${spark()}여럿이 함께 드셨나요?</div>` }) + `
         <div class="dim"></div>
         <div class="sheet"><h3>여럿이 함께 드셨나요?</h3>
           <p>금액이 커서 여쭤봐요. 답은 이 결제에만 표시되고, 다른 사람에게 알림이 가지 않아요</p>
           <div class="row"><button class="btn gray" data-to="d1x">혼자 먹었어요</button><button class="btn hint" data-to="d2">네, 함께요</button></div>
-          <button class="stop tl">이런 질문 그만 받기</button>
+          <button class="stop tl">다음부터 묻지 않기</button>
         </div>`,
-        note: ['알약을 누른다', '바텀시트가 0.26초 동안 아래에서 올라오고 뒤가 어두워진다', '질문, 답하면 무슨 일이 생기는지 한 줄, [혼자 먹었어요] [네, 함께요], [이런 질문 그만 받기]', '나눠 낼지는 사용자만 안다. 그래서 기능을 권하기 전에 먼저 묻는다. 1차 테스트에서 "평소보다 6배"는 감시로 읽혀서, 소비 습관을 말로 꺼내지 않는다'] },
+        note: ['알약을 누른다', '바텀시트가 0.26초 동안 아래에서 올라오고 뒤가 어두워진다', '질문, 답하면 무슨 일이 생기는지 한 줄, [혼자 먹었어요] [네, 함께요], [다음부터 묻지 않기]', '나눠 낼지는 사용자만 안다. 그래서 기능을 권하기 전에 먼저 묻는다. 1차 테스트에서 "평소보다 6배"는 감시로 읽혀서, 소비 습관을 말로 꺼내지 않는다'] },
       d1x: { anim: 'none', html: () => dinnerPage({ tags: '<b>#혼자</b>', mid: `<div class="why morph" style="text-align:left">알려 주셔서 고마워요 · <span class="tl" data-to="d1">되돌리기</span></div>` }),
         note: ['[혼자 먹었어요]를 누른다', '시트가 내려가고, 제목 위에 #혼자가 붙는다', '기능은 권하지 않는다. 잘못 눌렀으면 [되돌리기]', '고친 뒤에는 권하지 않는다. "다음부터 안 묻기"는 사용자가 정하게 한다(2차 테스트에서 "내가 정한 적 없다"는 반응)'] },
       d2: { anim: 'none', html: () => dinnerPage({ tags: '<b>#함께먹음</b>',
-          btn: `<button class="obtn two rise d1 hint" data-to="d2b">60,000원 1/N 빵나누기<small>친구가 보낸 돈이 이 결제 아래에 모여요</small></button>
-                <div class="why rise d1">함께 드셨다고 알려 주신 결제라 보여요</div>` }),
-        note: ['[네, 함께요]를 누른다', '시트가 내려가고 제목 위에 #함께먹음이 붙는다. 0.12초 뒤 [1/N 빵나누기] 버튼이 결제 금액과 한 줄 설명을 달고 떠오른다', '새 버튼이 아니라 늘 있던 [1/N 빵나누기] 테두리 버튼이 이 결제에 맞게 바뀐다', '권하는 이유가 광고가 아니라 "받은 돈을 이 결제에 모아 내가 쓴 돈을 정확히 보기 위해서"다'] },
+          btn: `<button class="obtn hint" data-to="d2b">1/N 빵나누기</button>
+                <div class="why rise d1">나눠 받은 돈은 이 결제에 모아서 보여 드려요</div>` }),
+        note: ['[네, 함께요]를 누른다', '시트가 내려가고 제목 위에 #함께먹음이 붙는다. 알약이 있던 자리 바로 아래, 늘 있던 [1/N 빵나누기] 버튼이 그대로 눌러 볼 차례가 되고, 0.12초 뒤 회색 한 줄이 떠오른다', '버튼은 지금 앱 그대로다. 달라지는 것은 버튼 아래 한 줄: 받은 돈이 이 결제에 모인다는 것', '알약을 버튼 바로 위에 두어 "질문에 답하면 바로 아래 버튼으로 이어진다"가 보이게 했다. 금액은 위에 이미 있어서 버튼에 다시 쓰지 않는다'] },
       d2b: { anim: 'push', html: () => `
         <div class="page">${status()}${bar('1/N 빵나누기', '', '‹', '취소')}
           <div class="body">
@@ -365,7 +366,7 @@ const S = {
         <div class="page">${status()}
           <div class="body dt">
             <div class="dt-tag"><b>#1/N빵나누기</b></div>
-            <h2>지○○</h2>
+            <h2>이네오</h2>
             <div class="memo-line">메모할 수 있어요 (최대 20자) ✎</div>
             <div class="hr"></div>
             <div class="r"><span>거래시간</span><span>2026.12.05 21:10:03</span></div>
@@ -373,7 +374,7 @@ const S = {
             <div class="r in"><span>거래금액</span><span>15,000원</span></div>
             <div class="r"><span>거래 후 잔액</span><span>1,205,000원</span></div>
             <div class="lrow rise d1 hint" data-to="d5">화로상회 판교점 나눠 받은 돈 · 1 / 3명</div>
-            <div class="lrow" style="margin-top:0;border-top:0">\`지○○\` 검색하기</div>
+            <div class="lrow" style="margin-top:0;border-top:0">\`이네오\` 검색하기</div>
           </div>
           ${detailFoot()}
         </div>`,
@@ -381,36 +382,36 @@ const S = {
       d5: { anim: 'up', next: 'd6', html: () => dinnerPage({ tags: '<b>#함께먹음</b>',
           share: `<div class="share"><div class="hd"><span>나눠 받기</span><span>2 / 3명</span></div>
             <div class="pbar"><i class="grow" style="width:66%"></i></div>
-            <div class="who"><span>지○○</span><em>+15,000원</em></div>
-            <div class="who rise d1"><span>민○○</span><em>+15,000원</em></div>
+            <div class="who"><span>이네오</span><em>+15,000원</em></div>
+            <div class="who rise d1"><span>정프로도</span><em>+15,000원</em></div>
             <div class="who"><span>1명</span><em class="no">아직</em></div></div>` }),
         note: ['줄 링크를 누른다', '결제 상세가 아래에서 올라오고, 노란 막대가 0.4초 동안 33%에서 66%로 차오르며 새로 받은 사람 줄이 떠오른다', '누가 얼마를 보냈는지가 원래 결제에 쌓인다. 링크라 아직 안 보낸 사람은 이름 대신 "1명"', '돈이 들어올 때마다 결제가 채워진다. 이 흐름이 지금 앱에 없는 부분이다'] },
       d6: { anim: 'push', html: () => listPage(`
           <div class="day">12.06</div>
-          ${tx('현○○', '09:12', '+15,000원', '1,235,000원')}
+          ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
           <div class="aipill sm rise d1 hint" data-to="d6s">${spark()}화로상회에서 나눠 받은 돈인가요?</div>
           ${transferRow(true)}
           <div class="day">12.05</div>
           <div class="grp">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-60,000원', '받는 중 30,000원')}
-            <div class="sub"><span>지○○ · 21:10</span><span>+15,000원</span></div>
-            <div class="sub"><span>민○○ · 22:41</span><span>+15,000원</span></div></div>
+            <div class="sub"><span>이네오 · 21:10</span><span>+15,000원</span></div>
+            <div class="sub"><span>정프로도 · 22:41</span><span>+15,000원</span></div></div>
           ${restRows}`),
         note: ['하루 뒤 거래내역을 연다', '내역이 0.28초 동안 밀려 들어오고, 질문 알약이 0.12초 뒤 떠오른다', '단톡에서 계좌로 그냥 보낸 15,000원 아래에 "화로상회에서 나눠 받은 돈인가요?" 알약. 내 다른 계좌로 보낸 돈에도 묻는 알약', '빵나누기 밖에서 온 돈은 출처를 모르니, 금액이 한 사람 몫과 같을 때만 묻는다. 내 계좌로 옮긴 돈도 앱이 단정하지 않고 묻는다(규칙 2·5)'] },
       d6s: { anim: 'dialog', html: () => S.D.states.d6.html() + `
         <div class="dim"></div>
-        <div class="dialog"><h3>현○○님이 보낸 15,000원,<br>화로상회 판교점에서<br>나눠 받은 돈인가요?</h3>
+        <div class="dialog"><h3>최춘식님이 보낸 15,000원,<br>화로상회 판교점에서<br>나눠 받은 돈인가요?</h3>
           <p>한 사람 몫(15,000원)과 금액이 같아서 여쭤봐요</p>
           <div class="row"><button class="btn gray" data-to="d6x">아니요</button><button class="btn hint" data-to="d7">맞아요</button></div></div>`,
         note: ['알약을 누른다', '뒤가 어두워지고 대화상자가 0.15초 동안 나타난다(지금 앱의 대화상자와 같은 모양)', '누가 보낸 얼마를 어느 결제에 이을지 한 문장으로 묻는다', '확실하면 묶고(빵나누기), 애매하면 묻고(금액이 맞음), 모르면 짐작하지 않는다'] },
       d6x: { anim: 'fade', html: () => listPage(`
           <div class="day">12.06</div>
-          ${tx('현○○', '09:12', '+15,000원', '1,235,000원')}
+          ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
           <div class="why morph" style="text-align:left;margin:0 0 6px">알려 주셔서 고마워요 · <span class="tl">다른 거래와 묶기</span></div>
           ${transferRow(true)}
           <div class="day">12.05</div>
           <div class="grp">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-60,000원', '받는 중 30,000원')}
-            <div class="sub"><span>지○○ · 21:10</span><span>+15,000원</span></div>
-            <div class="sub"><span>민○○ · 22:41</span><span>+15,000원</span></div></div>
+            <div class="sub"><span>이네오 · 21:10</span><span>+15,000원</span></div>
+            <div class="sub"><span>정프로도 · 22:41</span><span>+15,000원</span></div></div>
           ${restRows}`),
         note: ['[아니요]를 누른다', '대화상자가 닫히고 알약이 사라진다', '입금은 그대로 남고, 나중에 직접 묶을 수 있게 [다른 거래와 묶기]만 둔다', '틀린 추정을 고친 뒤에는 다시 묻지 않는다'] },
       d7: { anim: 'fade', html: () => listPage(`
@@ -418,11 +419,11 @@ const S = {
           ${transferRow(true)}
           <div class="day">12.05</div>
           <div class="grp rise">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-15,000원', '내 몫 · 결제 60,000원').replace('<small>내 몫', '<small class="mine">내 몫')}
-            <div class="sub"><span>지○○ · 12.05</span><span>+15,000원</span></div>
-            <div class="sub"><span>민○○ · 12.05</span><span>+15,000원</span></div>
-            <div class="sub"><span>현○○ · 12.06</span><span>+15,000원</span></div></div>
+            <div class="sub"><span>이네오 · 12.05</span><span>+15,000원</span></div>
+            <div class="sub"><span>정프로도 · 12.05</span><span>+15,000원</span></div>
+            <div class="sub"><span>최춘식 · 12.06</span><span>+15,000원</span></div></div>
           ${restRows}`),
-        note: ['[맞아요]를 누른다', '대화상자가 닫히고, 현○○의 입금이 결제 묶음 안으로 0.24초 동안 들어가며 금액이 -15,000원 "내 몫"으로 바뀐다', '결제와 받은 돈 세 건이 한 줄로 묶인다. 결제한 날(12.05)에 그대로 있고, 받은 날은 줄마다 적힌다. 가계부에는 내 몫 15,000원만 지출로 센다', '실제로 나간 돈(결제 60,000원)을 같은 줄에 적어 통장 잔액과도 맞춰 볼 수 있게 했다(1·2차 테스트 반응)'] },
+        note: ['[맞아요]를 누른다', '대화상자가 닫히고, 최춘식의 입금이 결제 묶음 안으로 0.24초 동안 들어가며 금액이 -15,000원 "내 몫"으로 바뀐다', '결제와 받은 돈 세 건이 한 줄로 묶인다. 결제한 날(12.05)에 그대로 있고, 받은 날은 줄마다 적힌다. 가계부에는 내 몫 15,000원만 지출로 센다', '실제로 나간 돈(결제 60,000원)을 같은 줄에 적어 통장 잔액과도 맞춰 볼 수 있게 했다(1·2차 테스트 반응)'] },
     },
   },
   C: {
@@ -434,14 +435,14 @@ const S = {
         note: ['이번 달 월세를 넣고 [다음]을 누른다', '지금 앱과 같다', '확인 단계가 뜬다', '익숙한 흐름에는 끼어들지 않는다'] },
       c2: { anim: 'sheet', html: () => amountPage('') + `
         <div class="dim"></div>
-        <div class="sheet"><h3>김○○님에게<br>550,000원 보낼까요?</h3><p>받는 계좌: 카카오뱅크 ··4321</p>
+        <div class="sheet"><h3>김무지님에게<br>550,000원 보낼까요?</h3><p>받는 계좌: 카카오뱅크 ··4321</p>
           <div class="row"><button class="btn gray">취소</button><button class="btn hint" data-to="c3">이체하기</button></div></div>`,
         note: ['[이체하기]를 누른다', '확인 시트가 0.26초 동안 올라온다 (실제 확인 화면 모양은 아직 캡처 전)', '완료 화면으로 바뀐다', '지금 앱과 같다'] },
       c3: { anim: 'fade', ai: 'c3', html: () => donePage(`<div class="memo rise d1">💬 메모입력..</div><br>${aiWait()}`, ''),
         note: ['아무것도 누르지 않는다', '메모 알약 아래에서 AI가 0.9초 동안 이체 기록을 살펴본 뒤, 흰 알약이 떠오른다', '"월세로 보내셨나요?" 알약 하나', '추정이니까 먼저 묻는다. 이 단계에서는 아직 기능을 권하지 않는다'] },
       c3d: { anim: 'dialog', html: () => donePage(`<div class="memo">💬 메모입력..</div><br><div class="aipill">${spark()}월세로 보내셨나요?</div>`, '') + `
         <div class="dim"></div>
-        <div class="dialog"><h3>김○○님께 보낸 550,000원,<br>월세인가요?</h3>
+        <div class="dialog"><h3>김무지님께 보낸 550,000원,<br>월세인가요?</h3>
           <p>9월부터 매달 25일, 같은 분께 같은 금액을 보냈어요</p>
           <div class="row"><button class="btn gray" data-to="c3x">아니요</button><button class="btn hint" data-to="c4">맞아요</button></div></div>`,
         note: ['알약을 누른다', '대화상자가 0.15초 동안 나타난다', '왜 그렇게 짐작했는지 한 줄과 [아니요] [맞아요]', '추정의 근거를 밝히고 사용자에게 확인받는다'] },
@@ -459,7 +460,7 @@ const S = {
         <div class="page">${status()}
           <div class="body dt">
             <div class="dt-tag"><b>#월세</b></div>
-            <h2>김○○</h2>
+            <h2>김무지</h2>
             <div class="memo-line" style="color:var(--k)">월세 · 매달 25일 ✎</div>
             <div class="hr"></div>
             <div class="r"><span>거래시간</span><span>2026.12.25 08:05:12</span></div>
@@ -468,7 +469,7 @@ const S = {
             <div class="gbox"><div class="r"><span>이체금액</span><span>550,000원</span></div><div class="r"><span>수수료</span><span>0원</span></div></div>
             <div class="r"><span>거래 후 잔액</span><span>700,000원</span></div>
             <div class="r"><span>입금계좌</span><span>카카오뱅크 ··4321</span></div>
-            <div class="lrow">\`김○○\` 검색하기</div>
+            <div class="lrow">\`김무지\` 검색하기</div>
             <button class="obtn two rise d1 hint" data-to="c6">전세로 바꾸면 어떨까?<small>전세vs월세 계산기 · 이번 월세로 바로 계산</small></button>
             <div class="why rise d1">월세로 확인한 이체라 보여요</div>
           </div>
