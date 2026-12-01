@@ -152,6 +152,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .dialog p{font-size:13px;color:var(--l);margin-top:6px;line-height:1.5}
 .dialog .row{display:flex;gap:8px;margin-top:20px}
 .dialog .row .btn{height:48px;font-size:15px}
+.toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(40,40,40,.92);color:#fff;font-size:13px;padding:11px 16px;border-radius:12px;white-space:nowrap;z-index:9;animation:fade 200ms ease-out}
 .chips button.on{border-color:var(--k);font-weight:700}
 .stepper{background:var(--box);border-radius:12px;padding:10px 12px 10px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
 .stepper span:first-child{color:var(--l)}
@@ -347,18 +348,18 @@ const S = {
       d1s: { anim: 'sheet', html: () => dinnerPage({ mid: `<div class="aipill">${spark()}여럿이 함께 드셨나요?</div>` }) + `
         <div class="dim"></div>
         <div class="sheet" id="split-sheet"><h3>여럿이 함께 드셨나요?</h3>
-          <p>몇 명이서 드셨는지 알려 주시면 한 사람 몫을 계산해 드려요. 답은 이 결제에만 표시돼요</p>
+          <p>몇 명이서 드셨는지 알려 주시면 돌려받을 돈을 챙겨 드려요. 답은 이 결제에만 표시돼요</p>
           ${splitPicker()}
-          <div class="row"><button class="btn gray" data-to="d1x">혼자 먹었어요</button><button class="btn ${N ? 'hint' : ''}" ${N ? 'data-to="d2"' : 'disabled'}>${N ? `${N}명이 나눠요` : '네, 함께요'}</button></div>
+          <div class="row"><button class="btn gray" data-to="d1x">혼자 먹었어요</button><button class="btn ${N === 4 ? 'hint' : ''}" ${N === 4 ? 'data-to="d2"' : N ? 'data-demo' : 'disabled'}>${N ? `${N}명이 나눠요` : '네, 함께요'}</button></div>
           <button class="stop">다음부터 묻지 않기</button>
         </div>`,
-        note: ['알약을 누르고, 사람 수를 고른다', '바텀시트가 0.26초 동안 아래에서 올라오고 뒤가 어두워진다. 사람 수 칩(2·3·4·5명 이상)을 고르면 한 명당 금액과 노랑 버튼 글자("4명이 나눠요")가 바로 바뀐다. [5명 이상]을 고르면 칩 아래에 계산기 입력 칸 모양의 줄이 열리고 [−][+]로 5~30명을 정한다. 고르기 전 노랑 버튼은 멈춤 상태', '돌려받을 돈이 숫자로 먼저 보인다. 시연 이야기는 4명 기준이다', '나눠 낼지는 사용자만 안다. 그래서 기능을 권하기 전에 먼저 묻는다. 1차 테스트에서 "평소보다 6배"는 감시로 읽혀서, 소비 습관을 말로 꺼내지 않는다'] },
+        note: ['알약을 누르고, 사람 수를 고른다', '바텀시트가 0.26초 동안 아래에서 올라오고 뒤가 어두워진다. 사람 수 칩(2·3·4·5명 이상)을 고르면 한 명당 금액과 노랑 버튼 글자("4명이 나눠요")가 바로 바뀐다. [5명 이상]을 고르면 칩 아래에 계산기 입력 칸 모양의 줄이 열리고 [−][+]로 5~30명을 정한다. 고르기 전 노랑 버튼은 멈춤 상태', '돌려받을 돈이 숫자로 먼저 보인다. 시연 이야기는 4명 기준이라, 다른 수를 고르면 금액과 버튼 글자만 바뀌고 다음 장면으로는 4명일 때만 넘어간다', '나눠 낼지는 사용자만 안다. 그래서 기능을 권하기 전에 먼저 묻는다. 1차 테스트에서 "평소보다 6배"는 감시로 읽혀서, 소비 습관을 말로 꺼내지 않는다'] },
       d1x: { anim: 'none', html: () => dinnerPage({ tags: '<b>#혼자</b>', mid: `<div class="why morph" style="text-align:left">알려 주셔서 고마워요 · <span class="tl" data-to="d1">되돌리기</span></div>` }),
         note: ['[혼자 먹었어요]를 누른다', '시트가 내려가고, 제목 위에 #혼자가 붙는다', '기능은 권하지 않는다. 잘못 눌렀으면 [되돌리기]', '고친 뒤에는 권하지 않는다. "다음부터 안 묻기"는 사용자가 정하게 한다(2차 테스트에서 "내가 정한 적 없다"는 반응)'] },
       d2: { anim: 'none', html: () => dinnerPage({ tags: '<b>#함께먹음</b>',
           btn: `<button class="obtn hint" data-to="d2b">1/N 빵나누기</button>
-                <div class="why rise d1" style="font-size:14px;color:var(--v)">한 명당 <b style="color:var(--in)">${won(each())}</b>씩, 모두 <b style="color:var(--in)">${won(each() * (N - 1))}</b>을 돌려받아요</div>` }),
-        note: ['[4명이 나눠요]를 누른다', '시트가 내려가고 제목 위에 #함께먹음이 붙는다. 알약이 있던 자리에 늘 있던 [1/N 빵나누기] 버튼이 오고, 0.12초 뒤 버튼 아래에 돌려받을 돈이 파란 숫자로 떠오른다', '버튼은 지금 앱 그대로다. 달라지는 것은 버튼 아래 한 줄: "한 명당 15,000원씩, 모두 45,000원을 돌려받아요"', '빵나누기의 매력은 "돈을 돌려받는다"는 것이다. 그래서 설명 대신 돌려받을 금액을 숫자로 보여 준다. 결제 금액은 위에 이미 있어서 버튼에 다시 쓰지 않는다'] },
+                <div class="why rise d1" style="font-size:14px;color:var(--v)">똑같이 나누면 한 명당 <b style="color:var(--in)">${won(each())}</b>씩, 모두 <b style="color:var(--in)">${won(each() * (N - 1))}</b>을 돌려받아요</div>` }),
+        note: ['[4명이 나눠요]를 누른다', '시트가 내려가고 제목 위에 #함께먹음이 붙는다. 알약이 있던 자리에 늘 있던 [1/N 빵나누기] 버튼이 오고, 0.12초 뒤 버튼 아래에 돌려받을 돈이 파란 숫자로 떠오른다', '버튼은 지금 앱 그대로다. 달라지는 것은 버튼 아래 한 줄: "똑같이 나누면 한 명당 15,000원씩, 모두 45,000원을 돌려받아요"', '빵나누기의 매력은 "돈을 돌려받는다"는 것이다. 그래서 설명 대신 돌려받을 금액을 숫자로 보여 준다. 실제로는 누가 더 먹었을 수도 있어서 "똑같이 나누면"을 붙여 추정임을 밝힌다(빵나누기에서 사람마다 고칠 수 있다). 결제 금액은 위에 이미 있어서 버튼에 다시 쓰지 않는다'] },
       d2b: { anim: 'push', html: () => `
         <div class="page">${status()}${bar('1/N 빵나누기', '', '‹', '취소')}
           <div class="body">
@@ -408,13 +409,13 @@ const S = {
             <div class="sub"><span>이네오 · 21:10</span><span>+15,000원</span></div>
             <div class="sub"><span>정프로도 · 22:41</span><span>+15,000원</span></div></div>
           ${restRows}`),
-        note: ['하루 뒤 거래내역을 연다', '내역이 0.28초 동안 밀려 들어오고, 질문 알약이 0.12초 뒤 떠오른다', '단톡에서 계좌로 그냥 보낸 15,000원 아래에 "화로상회에서 나눠 받은 돈인가요?" 알약. 내 다른 계좌로 보낸 돈에도 묻는 알약', '빵나누기 밖에서 온 돈은 출처를 모르니, 금액이 한 사람 몫과 같을 때만 묻는다. 내 계좌로 옮긴 돈도 앱이 단정하지 않고 묻는다(규칙 2·5)'] },
+        note: ['하루 뒤 거래내역을 연다', '내역이 0.28초 동안 밀려 들어오고, 질문 알약이 0.12초 뒤 떠오른다', '단톡에서 계좌로 그냥 보낸 15,000원 아래에 "화로상회에서 나눠 받은 돈인가요?" 알약. 내 다른 계좌로 보낸 돈에도 묻는 알약', '빵나누기 밖에서 온 돈은 출처를 모르니 묻는다. 금액이 똑같이 나눈 몫과 같아야 묻는 게 아니다(누가 더 먹었을 수 있다). 함께 먹었다고 답한 결제 뒤 며칠 안에 들어온 돈이면 묻고, 시트에서 답한 사람 수만큼(친구 3명) 받았거나 받은 돈이 다 차면 더 묻지 않는다. 빵나누기 버튼을 누르지 않았어도 사람 수 답은 이렇게 쓰인다. 내 계좌로 옮긴 돈도 앱이 단정하지 않고 묻는다(규칙 2·5)'] },
       d6s: { anim: 'dialog', html: () => S.D.states.d6.html() + `
         <div class="dim"></div>
         <div class="dialog"><h3>최춘식님이 보낸 15,000원,<br>화로상회 판교점에서<br>나눠 받은 돈인가요?</h3>
-          <p>한 사람 몫(15,000원)과 금액이 같아서 여쭤봐요</p>
+          <p>함께 드신 결제 다음 날 들어온 돈이라 여쭤봐요</p>
           <div class="row"><button class="btn gray" data-to="d6x">아니요</button><button class="btn hint" data-to="d7">맞아요</button></div></div>`,
-        note: ['알약을 누른다', '뒤가 어두워지고 대화상자가 0.15초 동안 나타난다(지금 앱의 대화상자와 같은 모양)', '누가 보낸 얼마를 어느 결제에 이을지 한 문장으로 묻는다', '확실하면 묶고(빵나누기), 애매하면 묻고(금액이 맞음), 모르면 짐작하지 않는다'] },
+        note: ['알약을 누른다', '뒤가 어두워지고 대화상자가 0.15초 동안 나타난다(지금 앱의 대화상자와 같은 모양)', '누가 보낸 얼마를 어느 결제에 이을지 한 문장으로 묻는다', '확실하면 묶고(빵나누기로 온 돈), 애매하면 묻고(함께 먹은 결제 뒤 들어온 돈), 모르면 짐작하지 않는다. 내 몫은 나눈 금액이 아니라 결제 금액에서 실제로 받은 돈을 뺀 값으로 센다'] },
       d6x: { anim: 'fade', html: () => listPage(`
           <div class="day">12.06</div>
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
@@ -521,7 +522,7 @@ function splitPicker() {
   const chip = (n, label) => `<button class="${(!big && N === n) || (big && n === 5) ? 'on' : ''} ${n === 4 && !N ? 'hint' : ''}" data-n="${n}" ${n === 5 ? 'data-big' : ''}>${label}</button>`;
   return `<div class="chips">${chip(2, '2명')}${chip(3, '3명')}${chip(4, '4명')}${chip(5, '5명 이상')}</div>
     ${big ? `<div class="stepper"><span>사람 수 (나 포함)</span><div><button data-step="-1" ${N <= 5 ? 'disabled' : ''}>−</button><b>${N}명</b><button data-step="1" ${N >= 30 ? 'disabled' : ''}>+</button></div></div>` : ''}
-    ${N ? `<div class="each">한 명당 <b>${PAY % N ? '약 ' : ''}${won(each())}</b>, 친구 ${N - 1}명에게 받아요</div>` : ''}`;
+    ${N ? `<div class="each">똑같이 나누면 한 명당 <b>${PAY % N ? '약 ' : ''}${won(each())}</b>, 친구 ${N - 1}명에게 받아요</div>` : ''}`;
 }
 const screen = document.getElementById('screen');
 const noteEl = document.getElementById('note');
@@ -557,6 +558,12 @@ function go(id) {
 }
 
 screen.addEventListener('click', e => {
+  if (e.target.closest('[data-demo]')) {
+    screen.querySelector('.toast')?.remove();
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = '시연은 4명 기준이에요. 4명을 골라 주세요';
+    screen.appendChild(t); setTimeout(() => t.remove(), 1800);
+    return;
+  }
   const c = e.target.closest('[data-n],[data-step]');
   if (c) {
     if (c.dataset.step) N = Math.min(30, Math.max(5, N + +c.dataset.step));
