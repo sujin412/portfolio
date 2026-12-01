@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>필요한 순간, 기능 하나</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#F2F3F5; --panel:#FFFFFF; --ink:#191919; --ink2:#5C5F66; --ink3:#9A9DA4; --line:#ECEDEF;
+  --yellow:#FEE500; --yellow-ink:#191600; --navy:#2F3548; --soft:#F6F7F9;
+  --ai:#3D5AFE; --ai-soft:#EEF1FF; --ok:#1BA672; --ok-soft:#E8F7F0; --tag:#F1F2F4;
+  --hot:#FF7A00;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+
+/* 바깥 레이아웃 */
+.top{max-width:1120px;margin:0 auto;padding:28px 16px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.top p{font-size:13px;color:var(--ink2);margin-top:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{padding:9px 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:600;color:var(--ink2);border:1px solid var(--line)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stage{max-width:1120px;margin:0 auto;padding:12px 16px 48px;display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+
+/* 폰 */
+.phone{width:375px;height:780px;border-radius:44px;background:#111;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.18);flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.status{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 26px 0 30px;font-size:14px;font-weight:700}
+.status i{display:inline-block;width:62px;height:11px;background:linear-gradient(90deg,#111 0 16px,transparent 16px 22px,#111 22px 36px,transparent 36px 42px,#111 42px 62px);border-radius:2px;opacity:.85}
+.bar{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.bar .back{font-size:22px;width:28px}
+.bar .t{text-align:center;font-size:15px;font-weight:700}
+.bar .t small{display:block;font-size:11px;color:var(--ink3);font-weight:500;margin-top:2px}
+.bar .r{font-size:14px;color:var(--ink2);width:28px;text-align:right}
+.body{flex:1;overflow:auto;padding:0 20px}
+.foot{flex:none;padding:10px 16px 22px;display:flex;gap:8px}
+.btn{flex:1;height:54px;border-radius:14px;background:var(--yellow);color:var(--yellow-ink);font-size:16px;font-weight:700}
+.btn.navy{flex:none;width:72px;background:var(--navy);color:#fff}
+.btn.gray{background:#EEEFF1;color:var(--ink)}
+
+/* 금액 입력 */
+.amount{text-align:center;padding:64px 0 8px}
+.amount b{font-size:38px;font-weight:800;letter-spacing:-1px}
+.amount small{display:block;font-size:12px;color:var(--ink3);margin-top:8px}
+.from{margin-top:54px;background:var(--soft);border-radius:10px;padding:14px;font-size:13px;color:var(--ink2);display:flex;justify-content:space-between}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.quick span{border:1px solid var(--line);border-radius:8px;text-align:center;padding:8px 0;font-size:12px;font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}
+.keys span{text-align:center;padding:11px 0;font-size:22px}
+
+/* 바텀시트 */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:26px 20px 22px}
+.sheet h3{font-size:19px;font-weight:700;line-height:1.4;text-align:center}
+.sheet p{font-size:12px;color:var(--ink3);text-align:center;margin-top:8px}
+.sheet .row{display:flex;gap:8px;margin-top:22px}
+.sheet .row .btn{height:50px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center}
+.opts button{padding:10px 14px;border-radius:999px;background:var(--tag);font-size:14px;font-weight:600}
+.check{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:16px;font-size:13px;color:var(--ink2)}
+.check b{width:18px;height:18px;border-radius:5px;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center}
+
+/* 완료 화면 */
+.done{text-align:center;padding-top:70px}
+.done .ok{width:60px;height:60px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#34C3B3,#7DDB8A);display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800}
+.done h2{font-size:22px;font-weight:700;line-height:1.45;margin-top:22px}
+.done h2 em{font-style:normal;color:#1E4E9E}
+.done .acct{font-size:13px;color:var(--ink3);margin-top:6px}
+.center{text-align:center}
+.memo{display:inline-block;margin-top:18px;padding:7px 12px;border-radius:999px;background:var(--soft);font-size:12px;color:var(--ink2)}
+.adslot{margin:auto 16px 0;border:1.5px dashed #D5D7DB;border-radius:12px;height:72px;display:grid;place-items:center;font-size:12px;color:var(--ink3);flex:none}
+
+/* AI 카드 */
+.ai{margin:26px 0 0;text-align:left;border-radius:16px;background:var(--ai-soft);padding:14px 16px}
+.ai .lab{font-size:11px;font-weight:700;color:var(--ai);display:flex;align-items:center;gap:5px}
+.ai .lab:before{content:"";width:12px;height:12px;background:var(--ai);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.ai h4{font-size:16px;font-weight:700;margin-top:8px;line-height:1.4}
+.ai p{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.5}
+.ai .act{display:flex;gap:6px;margin-top:12px}
+.ai .act button{flex:1;height:38px;border-radius:10px;font-size:13px;font-weight:700;background:#fff}
+.ai .act button.yes{background:var(--ai);color:#fff}
+.ai.loading{background:var(--soft)}
+.ai.loading .lab{color:var(--ink3)}
+.ai.loading .lab:before{background:var(--ink3)}
+.shim{height:12px;border-radius:6px;margin-top:10px;background:linear-gradient(90deg,#E9EAED 25%,#F5F6F8 50%,#E9EAED 75%);background-size:200% 100%;animation:shim 1s linear infinite}
+.shim.s{width:60%}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--ok-soft);color:var(--ok);margin-top:22px}
+.pill.neutral{background:var(--tag);color:var(--ink)}
+.pill small{font-weight:500;color:var(--ink2)}
+.why{font-size:11.5px;color:var(--ink3);margin-top:8px}
+.why u{color:var(--ink2)}
+
+/* 거래 상세 · 내역 */
+.dt-title{padding:22px 0 0}
+.dt-title h2{font-size:24px;font-weight:800;letter-spacing:-.4px}
+.dt-title .orig{font-size:12px;color:var(--ink3);margin-top:6px}
+.tags{display:flex;gap:6px;margin-top:10px}
+.tag{padding:4px 9px;border-radius:6px;background:var(--tag);font-size:12px;font-weight:600;color:var(--ink2)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.kv{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
+.kv div{display:flex;justify-content:space-between;font-size:14px;padding:10px 0}
+.kv div span:first-child{color:var(--ink2)}
+.slot{margin-top:18px}
+.slot .cap{font-size:11px;color:var(--ink3);font-weight:600;margin-bottom:8px}
+.feat{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px}
+.feat .ic{width:38px;height:38px;border-radius:10px;background:#FFF4CC;display:grid;place-items:center;font-size:18px;flex:none}
+.feat b{display:block;font-size:14px}
+.feat small{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.feat .go{margin-left:auto;color:var(--ink3);font-size:18px}
+.sum{margin-top:6px;border-radius:14px;background:var(--soft);padding:16px}
+.sum small{font-size:12px;color:var(--ink2)}
+.sum b{display:block;font-size:22px;margin-top:4px}
+.sum p{font-size:12px;color:var(--ok);margin-top:6px;font-weight:600}
+.day{font-size:12px;color:var(--ink3);margin:18px 0 4px}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 0}
+.tx .ic{width:36px;height:36px;border-radius:50%;background:var(--tag);display:grid;place-items:center;font-size:15px;flex:none}
+.tx .nm{flex:1;min-width:0}
+.tx .nm b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .nm small{font-size:11.5px;color:var(--ink3)}
+.tx .am{font-size:14px;font-weight:700;text-align:right}
+.tx .am small{display:block;font-size:11px;color:var(--ink3);font-weight:500}
+.tx.hi{background:#FFFBE0;margin:0 -20px;padding:11px 20px}
+.tx.muted .am{color:var(--ink3);text-decoration:line-through;text-decoration-color:#C9CBD0}
+.in{color:#1E4E9E}
+.field{margin-top:16px}
+.field label{font-size:12px;color:var(--ink2)}
+.field div{margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.field.filled div{border-color:var(--ai);background:var(--ai-soft)}
+.field.filled em{font-style:normal;font-size:11px;font-weight:700;color:var(--ai)}
+.field.empty div{color:var(--ink3);font-weight:500}
+.coupon{margin-top:16px;border-radius:16px;background:linear-gradient(135deg,#6B4A2E,#A0744B);color:#fff;padding:20px}
+.coupon small{opacity:.8;font-size:12px}
+.coupon b{display:block;font-size:22px;margin-top:6px}
+.coupon p{margin-top:14px;font-size:13px;background:rgba(255,255,255,.16);display:inline-block;padding:6px 10px;border-radius:8px}
+[data-to]{cursor:pointer}
+.stepper{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:18px}
+.stepper span{width:36px;height:36px;border-radius:50%;background:var(--tag);display:grid;place-items:center;font-size:18px}
+.stepper b{font-size:22px}
+.split{text-align:center;font-size:14px;color:var(--ink2);margin-top:10px}
+.split b{color:var(--ink)}
+.opts button.sel{background:var(--ink);color:#fff}
+.prog{border:1px solid var(--line);border-radius:14px;padding:14px}
+.pbar{height:6px;border-radius:3px;background:var(--tag);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--ok)}
+.pt{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:8px}
+.later{margin-top:10px;width:100%;padding:12px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:600;color:var(--ink2)}
+.ai .stop{display:block;margin:10px auto 0;font-size:11.5px;color:var(--ink3);text-decoration:underline}
+.ai{margin-top:18px}
+.pick{text-align:center;font-size:12px;color:var(--ink2);margin-top:16px}
+.btn:disabled{background:#EEEFF1;color:var(--ink3)}
+.sent{font-size:14px;font-weight:700;color:var(--ok);margin-bottom:10px}
+.who{display:flex;justify-content:space-between;font-size:13px;padding:7px 0 0}
+.who em{font-style:normal;color:var(--ink3);font-size:12px}
+.mine{color:var(--ok)!important;font-weight:700!important}
+.chg{font-size:11px;color:var(--ink2);margin-left:4px}
+.as-is{margin-top:30px;border:1.5px dashed #C9CBD0;border-radius:16px;padding:20px;background:var(--soft)}
+.as-is b{font-size:15px}.as-is ol{margin:12px 0 0 18px;font-size:13.5px;line-height:1.9;color:var(--ink2)}.as-is small{display:block;margin-top:12px;font-size:11.5px;color:var(--ink3)}
+.link{margin-top:18px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;font-weight:600}
+.link small{font-size:12px;color:var(--ok);font-weight:700}
+.got{color:var(--ok)!important;font-weight:700}
+.grow{animation:grow 400ms ease-out both}@keyframes grow{from{width:33%}}
+.ask{background:var(--ai-soft);border-radius:14px;padding:12px 14px;margin:2px 0 8px}
+.ask b{display:block;font-size:14px}.ask small{display:block;font-size:11.5px;color:var(--ink2);margin-top:3px}
+.ask .act{display:flex;gap:6px;margin-top:10px}.ask .act button{flex:1;height:34px;border-radius:9px;font-size:13px;font-weight:700;background:#fff}.ask .act button.yes{background:var(--ai);color:#fff}
+.grp{border-radius:14px;background:var(--soft);padding:2px 14px 10px;margin:0 -6px}
+.grp .sub{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);padding:3px 0 3px 48px}
+
+/* 누를 곳 표시 */
+.hint{animation:pulse 1.4s ease-out infinite}
+
+/* 움직임: 속도와 방식은 오른쪽 설명과 같다 */
+.anim-push .page{animation:push 280ms cubic-bezier(.2,.8,.2,1)}
+.anim-sheet .dim{animation:fade 200ms ease-out}
+.anim-sheet .sheet{animation:up 260ms cubic-bezier(.2,.8,.2,1)}
+.anim-fade .page{animation:fade 200ms ease-out}
+.pop-in{animation:popin 360ms cubic-bezier(.3,1.6,.5,1) both}
+.rise{animation:rise 240ms ease-out both}
+.rise.d1{animation-delay:120ms}.rise.d2{animation-delay:240ms}
+.morph{animation:morph 220ms ease-out both}
+@keyframes push{from{transform:translateX(100%)}to{transform:none}}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes popin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes morph{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,0,.55)}100%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+
+/* 설명 칸 */
+.notes{flex:1;min-width:300px;max-width:520px}
+.card{background:#fff;border-radius:18px;padding:22px;margin-bottom:14px}
+.card .sc{font-size:12px;font-weight:700;color:var(--hot)}
+.card h2{font-size:17px;font-weight:700;margin-top:6px;line-height:1.5}
+.steps{display:flex;gap:4px;margin-top:16px}
+.steps span{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.steps span.on{background:var(--ink)}
+.trio{display:grid;gap:10px;margin-top:16px}
+.trio div{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.trio b{display:block;font-size:11px;color:var(--ink3);font-weight:700}
+.trio p{font-size:14px;line-height:1.55;margin-top:2px}
+.trio div.why2{border-color:var(--ai)}
+.rules h3{font-size:14px;font-weight:800}
+.rules ol{margin-top:10px;padding-left:18px;display:grid;gap:6px}
+.rules li{font-size:13px;line-height:1.55;color:var(--ink2)}
+.rules li b{color:var(--ink)}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav button{padding:9px 14px;border-radius:10px;background:var(--soft);font-size:13px;font-weight:600}
+@media (max-width:420px){.phone{transform:scale(.9);transform-origin:top center;margin-bottom:-78px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>필요한 순간, 기능 하나</h1>
+    <p>이체와 결제가 끝난 자리에서 AI가 "무슨 돈인지" 알아보고, 맞는 기능 하나만 꺼내 주는 카카오뱅크 개선안 · 개인 프로젝트 프로토타입</p>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+<div class="stage">
+  <div class="phone"><div class="screen" id="screen"></div></div>
+  <aside class="notes">
+    <div class="card" id="note"></div>
+    <div class="card rules">
+      <h3>설계 규칙</h3>
+      <ol>
+        <li><b>새 자리를 만들지 않는다.</b> 완료 화면의 메모 자리, 거래 상세의 기능 자리처럼 이미 있는 곳만 쓴다. 광고 자리는 그대로 둔다.</li>
+        <li><b>목적을 확인받은 뒤에만 기능을 권한다.</b> 먼저 "무슨 돈인지"를 묻고, 사용자가 맞다고 해야 다음으로 간다.</li>
+        <li><b>하나만, 이유와 함께.</b> 권하는 기능은 한 번에 하나이고, 왜 보이는지 한 줄로 밝힌다.</li>
+        <li><b>틀리면 사용자가 고치고, 고친 뒤에는 권하지 않는다.</b> 고친 내용은 가계부 분류에 그대로 쓴다.</li>
+        <li><b>도움이 없으면 참는다.</b> 내 계좌끼리 옮긴 돈처럼 권할 게 없으면 분류만 하고 끝낸다.</li>
+      </ol>
+    </div>
+  </aside>
+</div>
+
+<script>
+const AI_DELAY = 900; // AI가 거래를 살펴보는 시간 (밀리초)
+
+/* ---------- 공통 조각 ---------- */
+const status = () => `<div class="status"><span>9:41</span><i></i></div>`;
+const bar = (t, sub, back = '‹', r = '취소') =>
+  `<div class="bar"><span class="back">${back}</span><span class="t">${t}${sub ? `<small>${sub}</small>` : ''}</span><span class="r">${r}</span></div>`;
+const keys = () => `<div class="keys">${['1','2','3','4','5','6','7','8','9','00','0','⌫'].map(k => `<span>${k}</span>`).join('')}</div>`;
+const amountPage = (who, sub, amt, kor, to) => `
+  <div class="page">${status()}${bar(who, sub)}
+    <div class="body">
+      <div class="amount"><b>${amt}원</b><small>${kor}</small></div>
+      <div class="from"><span>생활통장(··1234): 1,250,000원</span><span>⌄</span></div>
+      <div class="quick"><span>+1만</span><span>+5만</span><span>+10만</span><span>전액</span></div>
+      ${keys()}
+    </div>
+    <div class="foot"><button class="btn ${to ? 'hint' : ''}" ${to ? `data-to="${to}"` : ''}>다음</button></div>
+  </div>`;
+const confirmSheet = (base, title, sub, to) => base + `
+  <div class="dim"></div>
+  <div class="sheet"><h3>${title}</h3><p>${sub}</p>
+    <div class="row"><button class="btn gray">취소</button><button class="btn hint" data-to="${to}">이체하기</button></div>
+  </div>`;
+const aiLoading = () => `<div class="ai loading" data-ai><div class="lab">AI가 이 거래를 살펴보는 중</div><div class="shim"></div><div class="shim s"></div></div>`;
+// middle: 메모 자리에 들어갈 내용. to: [확인]을 눌렀을 때 갈 곳
+const donePage = (title, acct, middle, to) => `
+  <div class="page">${status()}
+    <div class="body" style="display:flex;flex-direction:column">
+      <div class="done"><div class="ok pop-in">✓</div><h2 class="rise d1">${title}</h2><div class="acct rise d1">${acct}</div></div>
+      <div class="center">${middle}</div>
+    </div>
+    <div class="adslot">광고 자리 · 지금 그대로 둠</div>
+    <div class="foot"><button class="btn navy">⇪</button><button class="btn ${to ? 'hint' : ''}" ${to ? `data-to="${to}"` : ''}>확인</button></div>
+  </div>`;
+const detailFoot = `<div class="foot"><button class="btn gray">내보내기</button></div>`;
+// 장면 3의 식당 결제 상세. tags: 제목 아래 표시, below: 그 아래 내용
+const dinnerPage = (tags, below) => `
+  <div class="page">${status()}${bar('', '', '', '✕')}
+    <div class="body">
+      <div class="dt-title"><h2>화로상회 판교점</h2><div class="tags"><span class="tag">식당</span>${tags}</div></div>
+      <div class="kv"><div><span>거래 일시</span><span>2026.12.05 19:42</span></div><div><span>거래 구분</span><span>체크결제</span></div><div><span>거래 금액</span><span>-60,000원</span></div></div>
+      ${below}
+    </div>
+    <div class="foot"><button class="btn gray">내보내기</button></div>
+  </div>`;
+const payRows =`<div class="kv"><div><span>거래 일시</span><span>2026.10.24 09:37</span></div><div><span>거래 구분</span><span>체크결제</span></div><div><span>거래 금액</span><span>-5,000원</span></div></div>`;
+
+/* ---------- 장면 ---------- */
+// note: [사용자 행동, 화면 변화 · 속도와 방식, 결과, 설계 이유]
+const S = {
+  D: {
+    name: '1 · 나눠 낸 밥값 (대표)',
+    q: '여럿이 먹고 내가 결제한 뒤 친구들이 각자 몫을 보내 주면, 결제 60,000원과 입금 15,000원 세 번이 따로 찍힌다. 빵나누기로 받아도 "어느 결제를 나눈 돈인지"는 어디에도 남지 않는다(12/1 직접 받아 보고 확인). 내가 실제로 쓴 돈이 보이지 않고, 받은 돈은 수입처럼 보인다.',
+    order: ['d1', 'd2', 'd2b', 'd3', 'd4', 'd5', 'd6', 'd7'],
+    states: {
+      d1: { anim: 'fade', ai: 'd1', html: () => dinnerPage('', aiLoading()),
+        note: ['저녁에 결제한 식당 거래 상세를 연다', '거래 일시와 금액 아래에서 AI가 0.9초 동안 결제를 살펴본다', '"여럿이 함께 먹었나요?", 답하면 무슨 일이 생기는지 한 줄, [혼자 먹었어요] [네, 함께요], [이런 질문 그만 받기]', '[1/N 빵나누기] 버튼은 지금도 이 화면에 늘 있다. 없는 것은 "지금이 그 버튼이 필요한 순간"이라고 알아채는 일이다. 나눠 낼지는 사용자만 알아서 먼저 묻는다'] },
+      d1x: { anim: 'none', html: () => dinnerPage(`<span class="tag">혼자</span>`, `<div class="why morph">알려 주셔서 고마워요 · <u data-to="d1">되돌리기</u></div>`),
+        note: ['[혼자 먹었어요]를 누른다', '카드가 0.22초 동안 사라지고 [혼자] 표시가 남는다', '기능은 권하지 않는다. 잘못 눌렀으면 [되돌리기]', '고친 뒤에는 권하지 않는다. "다음부터 안 묻기"는 사용자가 정하게 한다(2차 테스트에서 "내가 정한 적 없다"는 반응)'] },
+      d2: { anim: 'none', html: () => dinnerPage(`<span class="tag ok">함께 먹음</span>`, `
+          <div class="slot rise d1"><div class="cap">늘 있던 [1/N 빵나누기]를 이 결제에 맞게</div>
+            <div class="feat hint" data-to="d2b"><div class="ic">🍞</div><div><b>60,000원 나눠 받기</b><small>친구가 보낸 돈이 이 결제 아래에 모여요</small></div><span class="go">›</span></div>
+            <div class="why">왜 보이나요? <u>함께 먹었다고 알려 주신 결제에만 보여요</u></div>
+          </div>`),
+        note: ['[네, 함께요]를 누른다', '[함께 먹음] 표시가 0.22초 동안 나타나고, 0.12초 뒤 기능 칸이 떠오른다', '새 기능이 아니라 늘 있던 [1/N 빵나누기]가 결제 금액과 이유를 달고 나온다', '권하는 이유가 광고가 아니라 "받은 돈을 이 결제에 모아 내가 쓴 돈을 정확히 보기 위해서"다'] },
+      d2b: { anim: 'push', html: () => `
+        <div class="page">${status()}${bar('1/N 빵나누기', '', '‹', '취소')}
+          <div class="body">
+            <div class="as-is"><b>지금 앱의 빵나누기 화면 그대로</b>
+              <ol><li>금액: 60,000원이 미리 들어감</li><li>사람 수: 나 포함 4명</li><li>금액 나누기: 똑같이, 또는 사람마다 고침</li><li>링크 공유: 단톡방 등 원하는 곳에</li></ol>
+              <small>이 프로젝트에서는 다시 그리지 않는다</small></div>
+          </div>
+          <div class="foot"><button class="btn hint" data-to="d3">링크 공유를 마치고 돌아가기</button></div>
+        </div>`,
+        note: ['기능 칸을 누른다', '지금 앱의 빵나누기가 0.28초 동안 밀려 들어온다', '금액 → 사람 수 → 금액 나누기 → 링크 공유. 사람마다 다른 금액, 다른 은행 친구도 이미 된다', '이미 잘 되어 있는 흐름은 다시 만들지 않는다. 설계는 이 앞(언제 꺼낼지)과 뒤(받은 돈을 어떻게 이을지)에만 한다'] },
+      d3: { anim: 'push', html: () => dinnerPage(`<span class="tag ok">함께 먹음</span><span class="tag">나눠 받는 중</span>`, `
+          <div class="slot rise"><div class="cap">나눠 받기</div>
+            <div class="prog"><div class="pbar"><i style="width:0%"></i></div><div class="pt"><span>0 / 3명 받음</span><span>0원 / 45,000원</span></div></div>
+            <button class="later hint" data-to="d4">친구가 돈을 보냈다 ›</button>
+          </div>`),
+        note: ['빵나누기를 마치고 결제 상세로 돌아온다', '결제 상세로 되돌아오며 "나눠 받기" 칸이 0.24초 동안 떠오른다', '이 결제에 받을 돈 45,000원이 붙는다', '지금 앱은 요청을 보낸 뒤에도 원래 결제에 아무 변화가 없다(녹화로 확인). 결제가 "받을 돈이 남은 상태"를 기억하게 한다'] },
+      d4: { anim: 'push', html: () => `
+        <div class="page">${status()}${bar('', '', '', '✕')}
+          <div class="body">
+            <div class="dt-title"><h2>지○○</h2><div class="tags"><span class="tag ok">화로상회 나눠 받은 돈</span></div></div>
+            <div class="kv"><div><span>거래 일시</span><span>2026.12.05 21:10</span></div><div><span>거래 구분</span><span>입금 · 1/N 빵나누기</span></div><div><span>거래 금액</span><span class="in">+15,000원</span></div></div>
+            <div class="link rise d1 hint" data-to="d5"><span>🍽 화로상회 판교점 결제 보기</span><small>1 / 3명 받음</small></div>
+          </div>
+          <div class="foot"><button class="btn gray">내보내기</button></div>
+        </div>`,
+        note: ['친구가 빵나누기 링크로 보낸 입금을 연다', '입금 상세가 0.28초 동안 밀려 들어오고, 결제로 가는 칸이 0.12초 뒤 떠오른다', '입금에 "화로상회 나눠 받은 돈"이 붙고, 원래 결제로 바로 갈 수 있다', '지금은 받은 사람·보낸 사람 내역 모두 어느 결제의 돈인지 표시가 없다(직접 받아 보고 확인). 빵나누기로 온 돈은 은행이 출처를 안다고 보고 묻지 않고 잇는다(전제)'] },
+      d5: { anim: 'push', html: () => dinnerPage(`<span class="tag ok">함께 먹음</span><span class="tag">나눠 받는 중</span>`, `
+          <div class="slot"><div class="cap">나눠 받기</div>
+            <div class="prog"><div class="pbar"><i class="grow" style="width:66%"></i></div><div class="pt"><span>2 / 3명 받음</span><span>30,000원 / 45,000원</span></div>
+              <div class="who"><span>지○○</span><em class="got">+15,000</em></div><div class="who rise d1"><span>민○○</span><em class="got">+15,000</em></div><div class="who"><span>1명</span><em>아직</em></div>
+            </div>
+            <button class="later hint" data-to="d6">하루 뒤 거래내역 보기 ›</button>
+          </div>`),
+        note: ['결제 보기를 누른다', '막대가 0.4초 동안 33%에서 66%로 차오르고, 새로 받은 사람 줄이 떠오른다', '누가 얼마를 보냈는지가 원래 결제에 쌓인다. 링크라 아직 안 보낸 사람은 이름 대신 "1명"', '돈이 들어올 때마다 결제가 채워진다. 이 흐름이 지금 앱에 없는 부분이다'] },
+      d6: { anim: 'push', html: () => `
+        <div class="page">${status()}${bar('생활통장', '··1234', '‹', '')}
+          <div class="body">
+            <div class="day">12월 6일</div>
+            <div class="tx hi"><div class="ic">₩</div><div class="nm"><b>현○○</b><small>입금</small></div><div class="am in">+15,000</div></div>
+            <div class="ask rise d1"><b>화로상회에서 나눠 받은 돈인가요?</b><small>빵나누기 밖에서 왔지만 한 사람 몫(15,000원)과 같아요</small>
+              <div class="act"><button data-to="d6x">아니에요</button><button class="yes hint" data-to="d7">맞아요</button></div></div>
+            <div class="tx"><div class="ic">⇄</div><div class="nm"><b>내 케이뱅크 계좌</b><small>이체 · <u>내 돈 옮기기인가요?</u></small></div><div class="am">-100,000</div></div>
+            <div class="day">12월 5일</div>
+            <div class="grp"><div class="tx"><div class="ic">🍽</div><div class="nm"><b>화로상회 판교점</b><small>결제 60,000 · 받음 30,000</small></div><div class="am">-30,000<small>받는 중</small></div></div>
+              <div class="sub"><span>지○○ · 12월 5일</span><span>+15,000</span></div><div class="sub"><span>민○○ · 12월 5일</span><span>+15,000</span></div></div>
+            <div class="tx"><div class="ic">☕</div><div class="nm"><b>하루커피 판교역점</b><small>카페 · 체크결제</small></div><div class="am">-5,000</div></div>
+            <div class="day">12월 4일</div>
+            <div class="tx"><div class="ic">🛒</div><div class="nm"><b>편의점</b><small>체크결제</small></div><div class="am">-2,100</div></div>
+          </div>
+        </div>`,
+        note: ['하루 뒤 거래내역을 연다', '내역이 0.28초 동안 밀려 들어오고, 질문 칸이 0.12초 뒤 떠오른다', '단톡에서 계좌로 그냥 보낸 돈은 출처를 모르니, 금액이 한 사람 몫과 같을 때만 "나눠 받은 돈인가요?"라고 묻는다', '확실하면 묶고(빵나누기), 애매하면 묻고(금액이 맞음), 모르면 짐작하지 않는다. 내 계좌로 옮긴 돈도 앱이 단정하지 않고 묻는다'] },
+      d6x: { anim: 'none', html: () => `
+        <div class="page">${status()}${bar('생활통장', '··1234', '‹', '')}
+          <div class="body">
+            <div class="day">12월 6일</div>
+            <div class="tx"><div class="ic">₩</div><div class="nm"><b>현○○</b><small>입금 · <u>다른 거래와 묶기</u></small></div><div class="am in">+15,000</div></div>
+            <div class="why morph">알려 주셔서 고마워요. 이 입금은 그대로 둘게요</div>
+          </div>
+        </div>`,
+        note: ['[아니에요]를 누른다', '질문 칸이 0.22초 동안 사라진다', '입금은 그대로 남고, 나중에 직접 묶을 수 있게 [다른 거래와 묶기]만 둔다', '틀린 추정을 고친 뒤에는 다시 묻지 않는다'] },
+      d7: { anim: 'none', html: () => `
+        <div class="page">${status()}${bar('생활통장', '··1234', '‹', '')}
+          <div class="body">
+            <div class="day">12월 6일</div>
+            <div class="tx"><div class="ic">⇄</div><div class="nm"><b>내 케이뱅크 계좌</b><small>이체 · <u>내 돈 옮기기인가요?</u></small></div><div class="am">-100,000</div></div>
+            <div class="day">12월 5일</div>
+            <div class="grp rise"><div class="tx"><div class="ic">🍽</div><div class="nm"><b>화로상회 판교점</b><small>결제 60,000 · 3명에게 받음 45,000</small></div><div class="am">-15,000<small class="mine">내 몫</small></div></div>
+              <div class="sub"><span>지○○ · 12월 5일</span><span>+15,000</span></div><div class="sub"><span>민○○ · 12월 5일</span><span>+15,000</span></div><div class="sub"><span>현○○ · 12월 6일</span><span>+15,000</span></div></div>
+            <div class="tx"><div class="ic">☕</div><div class="nm"><b>하루커피 판교역점</b><small>카페 · 체크결제</small></div><div class="am">-5,000</div></div>
+            <div class="day">12월 4일</div>
+            <div class="tx"><div class="ic">🛒</div><div class="nm"><b>편의점</b><small>체크결제</small></div><div class="am">-2,100</div></div>
+          </div>
+        </div>`,
+        note: ['[맞아요]를 누른다', '현○○의 입금이 결제 묶음 안으로 0.24초 동안 들어가고, 금액이 -15,000 "내 몫"으로 바뀐다', '결제와 받은 돈 세 건이 한 줄로 묶인다. 결제한 날(5일)에 그대로 있고, 받은 날은 줄마다 적힌다. 가계부에는 내 몫 15,000원만 지출로 셈한다', '실제로 나간 돈(결제 60,000)과 받은 돈(45,000)을 같은 줄에 적어 통장 잔액과도 맞춰 볼 수 있게 했다(1·2차 테스트 반응)'] },
+    },
+  },
+  C: {
+    name: '2 · 매달 보내는 월세 (확장)',
+    q: '전세vs월세 계산기와 똑똑한 전세관리는 전체 탭 › 대출 아래에 있다. 대출이 없는 세입자는 그곳을 열 이유가 없다.',
+    order: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'],
+    states: {
+      c1: { anim: 'fade', html: () => amountPage('김○○', '카카오뱅크 ··4321', '550,000', '55만원', 'c2'),
+        note: ['이번 달 월세를 넣고 [다음]을 누른다', '지금 앱과 같다', '확인 시트가 뜬다', '익숙한 흐름에는 끼어들지 않는다'] },
+      c2: { anim: 'sheet', html: () => confirmSheet(amountPage('김○○', '카카오뱅크 ··4321', '550,000', '55만원', ''), '김○○님에게<br>550,000원 보낼까요?', '받는 계좌: 카카오뱅크 ··4321', 'c3'),
+        note: ['[이체하기]를 누른다', '시트가 0.26초 동안 올라온다', '완료 화면으로 바뀐다', '지금 앱과 같다'] },
+      c3: { anim: 'fade', ai: 'c3', html: () => donePage('김○○님에게<br><em>550,000원</em> 보냈어요', '카카오뱅크 ··4321 ›', aiLoading(), ''),
+        note: ['아무것도 누르지 않는다', '메모 자리에서 AI가 0.9초 동안 이체 기록을 살펴본다', '"월세로 보여요"와 이유 한 줄, [맞아요] [아니에요]', '추정이니까 먼저 묻는다. 이 단계에서는 아직 기능을 권하지 않는다'] },
+      c3x: { anim: 'sheet', html: () => donePage('김○○님에게<br><em>550,000원</em> 보냈어요', '카카오뱅크 ··4321 ›', '', '') + `
+        <div class="dim"></div>
+        <div class="sheet"><h3>무슨 돈이에요?</h3><p>알려 주시면 가계부에 그대로 기록해요</p>
+          <div class="opts"><button data-to="c4x">관리비</button><button data-to="c4x">용돈</button><button data-to="c4x">생활비</button><button data-to="c4x">내 돈 옮기기</button><button data-to="c4x">직접 입력</button></div>
+          <div class="check"><b>✓</b>이 분께 보낸 돈은 다시 묻지 않기</div>
+        </div>`,
+        note: ['[아니에요]를 누른다', '목적을 고르는 시트가 0.26초 동안 올라온다', '사용자가 직접 고른다', 'AI가 틀린 경우다. 한 번 누르면 끝나게 선택지를 미리 둔다'] },
+      c4: { anim: 'none', html: () => donePage('김○○님에게<br><em>550,000원</em> 보냈어요', '카카오뱅크 ··4321 ›',
+          `<div class="morph"><span class="pill">🏠 월세 <small>· 매달 25일</small></span><div class="why">이 분께 보낸 돈은 앞으로 월세로 기록해요 · <u>바꾸기</u></div></div>`, 'c5'),
+        note: ['[맞아요]를 누른다', '카드가 0.22초 동안 작은 표시 [월세 · 매달 25일]로 줄어든다', '완료 화면에는 표시만 남는다. 기능은 아직 권하지 않는다', '완료 화면은 확인하고 나가는 곳이다. 기능은 거래 상세의 기능 자리에서 권한다'] },
+      c4x: { anim: 'none', html: () => donePage('김○○님에게<br><em>550,000원</em> 보냈어요', '카카오뱅크 ··4321 ›',
+          `<div class="morph"><span class="pill neutral">관리비</span><div class="why">알려 주셔서 고마워요. 이 분께 보낸 돈은 관리비로 기록해요</div></div>`, ''),
+        note: ['선택지 하나를 누른다', '시트가 내려가고 [관리비] 표시가 0.22초 동안 나타난다', '기능은 권하지 않는다', '고친 뒤에는 권하지 않는다. 틀린 추천을 한 번 더 하는 것이 가장 큰 신뢰 손실이다'] },
+      c5: { anim: 'push', html: () => `
+        <div class="page">${status()}${bar('', '', '', '✕')}
+          <div class="body">
+            <div class="dt-title"><h2>김○○</h2><div class="tags"><span class="tag ok">월세 · 매달 25일</span></div></div>
+            <div class="kv"><div><span>거래 시간</span><span>2026.12.25 08:05</span></div><div><span>거래 구분</span><span>일반이체</span></div><div><span>거래 금액</span><span>-550,000원</span></div></div>
+            <div class="slot rise d1"><div class="cap">이 이체에 맞는 기능 · 늘 같던 [1/N 빵나누기] 자리</div>
+              <div class="feat hint" data-to="c6"><div class="ic">🧮</div><div><b>전세로 바꾸면 어떨까?</b><small>전세vs월세 계산기 · 이번 월세로 바로 계산</small></div><span class="go">›</span></div>
+              <div class="why">왜 보이나요? <u>월세로 확인한 이체에만 보여요</u></div>
+            </div>
+          </div>
+          <div class="foot"><button class="btn navy">⇪</button><button class="btn">확인</button></div>
+        </div>`,
+        note: ['거래 상세를 연다', '상세가 0.28초 동안 밀려 들어오고, 0.12초 뒤 기능 칸이 올라온다', '늘 같던 [1/N 빵나누기] 자리에 이 이체에 맞는 계산기 하나가 놓인다', '이미 있는 자리를 "목적에 맞게" 바꾼다. 월세를 1/N로 나눌 일은 드물다'] },
+      c6: { anim: 'push', html: () => `
+        <div class="page">${status()}${bar('전세vs월세 계산기', '', '‹', '')}
+          <div class="body">
+            <div class="field filled"><label>지금 내는 월세</label><div>550,000원<em>이번 이체에서 가져옴</em></div></div>
+            <div class="field empty"><label>지금 월세 보증금</label><div>입력해 주세요</div></div>
+            <div class="field empty"><label>알아보는 전세 보증금</label><div>입력해 주세요</div></div>
+          </div>
+          <div class="foot"><button class="btn">계산하기</button></div>
+        </div>`,
+        note: ['기능 칸을 누른다', '계산기가 0.28초 동안 밀려 들어오고, 월세 칸은 파란색으로 미리 채워져 있다', '모르는 값(보증금)만 입력하면 된다', '이 계산기는 원래 전체 탭 › 대출 › 대출 관리 안에 있었다'] },
+    },
+  },
+};
+
+/* AI 결과: 0.9초 뒤 로딩 카드와 바꾼다 */
+const AI_RESULT = {
+  d1: `<div class="ai rise"><div class="lab">AI 추정</div><h4>여럿이 함께 먹었나요?</h4>
+       <p>금액이 커서 여쭤봐요. 답은 이 결제에만 표시되고, 다른 사람에게 알림이 가지 않아요</p>
+       <div class="act"><button data-to="d1x">혼자 먹었어요</button><button class="yes hint" data-to="d2">네, 함께요</button></div>
+       <button class="stop">이런 질문 그만 받기</button></div>`,
+  c3: `<div class="ai rise"><div class="lab">AI 추정</div><h4>월세로 보여요</h4>
+       <p>9월부터 매달 25일, 같은 분께 550,000원을 보냈어요</p>
+       <div class="act"><button data-to="c3x">아니에요</button><button class="yes hint" data-to="c4">맞아요</button></div></div>
+       <div class="memo rise d1">💬 메모입력..</div>`,
+};
+
+/* ---------- 그리기 ---------- */
+let cur = 'D', timer = null;
+const screen = document.getElementById('screen');
+const noteEl = document.getElementById('note');
+
+function go(id) {
+  const sc = S[cur], s = sc.states[id];
+  if (!s) return;
+  clearTimeout(timer);
+  screen.className = 'screen anim-' + s.anim;
+  screen.innerHTML = s.html();
+  if (s.ai) {
+    timer = setTimeout(() => {
+      const box = screen.querySelector('[data-ai]');
+      if (box) box.outerHTML = AI_RESULT[s.ai];
+    }, AI_DELAY);
+  }
+  const idx = sc.order.indexOf(id);
+  const [act, change, result, why] = s.note;
+  noteEl.innerHTML = `
+    <div class="sc">장면 ${sc.name}</div>
+    <h2>${sc.q}</h2>
+    <div class="steps">${sc.order.map((_, i) => `<span class="${idx < 0 || i <= idx ? 'on' : ''}"></span>`).join('')}</div>
+    <div class="trio">
+      <div><b>사용자 행동</b><p>${act}</p></div>
+      <div><b>화면 변화 · 속도와 방식</b><p>${change}</p></div>
+      <div><b>결과</b><p>${result}</p></div>
+      <div class="why2"><b>설계 이유</b><p>${why}</p></div>
+    </div>
+    <div class="nav"><button id="restart">이 장면 처음부터</button></div>`;
+  document.getElementById('restart').onclick = () => go(sc.order[0]);
+}
+
+screen.addEventListener('click', e => {
+  const p = e.target.closest('[data-pick]');
+  if (p) {
+    p.classList.toggle('sel');
+    const n = screen.querySelectorAll('[data-pick].sel').length, b = document.getElementById('send');
+    b.disabled = !n; b.textContent = n ? n + '명에게 요청 보내기' : '친구를 골라 주세요';
+    if (n) b.dataset.to = 'd4'; else delete b.dataset.to;
+    return;
+  }
+  const t = e.target.closest('[data-to]');
+  if (t) go(t.dataset.to);
+});
+
+const tabs = document.getElementById('tabs');
+tabs.innerHTML = Object.keys(S).map(k => `<button data-k="${k}">${S[k].name}</button>`).join('');
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cur = b.dataset.k;
+  [...tabs.children].forEach(x => x.classList.toggle('on', x === b));
+  go(S[cur].order[0]);
+});
+tabs.children[0].classList.add('on');
+go(S[cur].order[0]);
+</script>
+</body>
+</html>
