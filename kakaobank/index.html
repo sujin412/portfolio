@@ -81,7 +81,8 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 
 /* 나눠 받기 (실제 빵나누기 상세내역의 머리 "금액 / 사람 수"와 파란 받은 돈 줄만 가져오고, 목록은 이름-금액 한 줄씩) */
 .share{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
-.share .tot{font-size:16px;font-weight:700;margin-bottom:8px}
+.share .tot{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;margin-bottom:8px}
+.share .tot .bread{width:20px;height:20px;flex:none}
 .share .p{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:var(--v)}
 .share .p em{font-style:normal;font-weight:600;color:var(--k)}
 .share .p.no span,.share .p.no em{color:var(--h);font-weight:400}
@@ -265,7 +266,7 @@ const aiWaitRow = () => `<div class="ai-wait" data-ai style="margin:0 0 6px">${s
 const shareBox = (paid, cls = '') => {
   const row = (name, amt, no, fresh) => `<div class="p ${no ? 'no' : ''} ${fresh ? 'rise d1' : ''}"><span>${name}</span><em>${amt}</em></div>`;
   const left = 3 - paid.length;
-  return `<div class="share ${cls}"><div class="tot">60,000원 / 4명</div>
+  return `<div class="share ${cls}"><div class="tot"><svg class="bread" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g-bread" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A04E"/><stop offset="1" stop-color="#E98A35"/></linearGradient></defs><path d="M4.2 9.6C2.9 9 2.5 7.6 3.1 6.5 3.7 5.3 5.2 4.8 6.7 5.1 8 4.1 9.9 3.7 12 3.7s4 .4 5.3 1.4c1.5-.3 3 .2 3.6 1.4.6 1.1.2 2.5-1.1 3.1V18a2.6 2.6 0 0 1-2.6 2.6H6.8A2.6 2.6 0 0 1 4.2 18Z" fill="url(#g-bread)"/><path d="M7.6 9.8l1.7 6 2.7-4.9 2.7 4.9 1.7-6M6.6 12.4h10.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>60,000원 / 4명</div>
     ${row('나(빵장)', '15,000원')}${paid.map((n, i) => row(n, '15,000원', false, paid.length > 1 && i === paid.length - 1)).join('')}
     ${Array.from({ length: left }, (_, i) => row(`친구 ${i + 1}`, '아직 안 받았어요', true)).join('')}</div>`;
 };
