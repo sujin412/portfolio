@@ -81,8 +81,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 
 /* 나눠 받기 (실제 빵나누기 상세내역의 머리 "금액 / 사람 수"와 파란 받은 돈 줄만 가져오고, 목록은 이름-금액 한 줄씩) */
 .share{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
-.share .tot{font-size:16px;font-weight:700}
-.share .got{font-size:12.5px;color:var(--in);margin:2px 0 8px}
+.share .tot{font-size:16px;font-weight:700;margin-bottom:8px}
 .share .p{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:var(--v)}
 .share .p em{font-style:normal;font-weight:600;color:var(--k)}
 .share .p.no span,.share .p.no em{color:var(--h);font-weight:500}
@@ -122,6 +121,11 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .sel{margin-top:44px;background:var(--box);border-radius:12px;padding:15px;font-size:14px;color:var(--v);display:flex;justify-content:space-between}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .quick span{border:1px solid var(--bd);border-radius:8px;text-align:center;padding:8px 0;font-size:13px;font-weight:700}
+.mark{border:1px solid var(--line);border-radius:10px;padding:13px 14px;display:flex;justify-content:space-between;font-size:13.5px;margin-top:8px;color:var(--v)}
+.mark b{font-weight:600}
+.mark .ph{color:var(--h)}
+.more{display:flex;justify-content:space-between;font-size:12.5px;margin-top:12px;color:var(--v)}
+.more u{text-underline-offset:2px}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px}
 .keys span{text-align:center;padding:11px 0;font-size:26px}
 
@@ -137,9 +141,9 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .adslot{margin:auto 14px 0;background:var(--ad);border-radius:14px;height:76px;display:grid;place-items:center;font-size:12.5px;color:var(--l);flex:none;position:relative}
 .adslot:after{content:"i";position:absolute;right:10px;top:8px;width:16px;height:16px;border:1px solid #BBB;border-radius:50%;font-size:10px;display:grid;place-items:center;color:#999}
 
-/* 바텀시트·대화상자 */
+/* 바텀시트 */
 .dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:5}
-.sheet,.dialog{z-index:6}
+.sheet{z-index:6}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:12px 20px 22px}
 .sheet:before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:#DDD;margin:0 auto 18px}
 .sheet h3{font-size:18px;font-weight:700;line-height:1.4}
@@ -147,11 +151,6 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .sheet .row{display:flex;gap:8px;margin-top:20px}
 .sheet .row .btn{height:52px}
 .sheet .stop{display:block;margin:16px auto 0;font-size:13px;color:var(--l)}
-.dialog{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:#fff;border-radius:18px;padding:26px 18px 16px;text-align:center}
-.dialog h3{font-size:16px;font-weight:700;line-height:1.5}
-.dialog p{font-size:13px;color:var(--l);margin-top:6px;line-height:1.5}
-.dialog .row{display:flex;gap:8px;margin-top:20px}
-.dialog .row .btn{height:48px;font-size:15px}
 .toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(40,40,40,.92);color:#fff;font-size:13px;padding:11px 16px;border-radius:12px;white-space:nowrap;z-index:9;animation:fade 200ms ease-out}
 .chips button.on{border-color:var(--k);font-weight:700}
 .stepper{background:var(--box);border-radius:12px;padding:10px 12px 10px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
@@ -181,14 +180,11 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .clean .hint::before{display:none}
 @keyframes tap{0%{transform:scale(.5);opacity:0}15%{transform:scale(.85);opacity:1}30%{transform:scale(.72);opacity:1}50%{transform:scale(.75);opacity:1}100%{transform:scale(1.8);opacity:0}}
 
-/* 움직임: 실측 기준. 상세는 아래에서 올라옴(약 0.3초), 시트 0.26초, 대화상자 0.15초, 옆으로 들어오는 화면 0.28초 */
+/* 움직임: 실측 기준. 상세는 아래에서 올라옴(약 0.3초), 시트 0.26초, 옆으로 들어오는 화면 0.28초 */
 .anim-up .page{animation:up 300ms cubic-bezier(.2,.8,.2,1)}
 .anim-push .page{animation:push 280ms cubic-bezier(.2,.8,.2,1)}
 .anim-sheet .dim{animation:fade 200ms ease-out}
 .anim-sheet .sheet{animation:up 260ms cubic-bezier(.2,.8,.2,1)}
-.anim-dialog .dim{animation:fade 150ms ease-out}
-.anim-dialog .dialog{animation:pop 150ms ease-out}
-.anim-fade .page{animation:fade 200ms ease-out}
 .pop-in{animation:popin 360ms cubic-bezier(.3,1.6,.5,1) both}
 .rise{animation:rise 240ms ease-out both}
 .rise.d1{animation-delay:120ms}
@@ -197,7 +193,6 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 @keyframes push{from{transform:translateX(100%)}to{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes pop{from{opacity:0;transform:translateY(-50%) scale(.96)}to{opacity:1;transform:translateY(-50%)}}
 @keyframes popin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 @keyframes morph{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
@@ -268,7 +263,6 @@ const shareBox = (paid, cls = '') => {
   const row = (name, amt, no, fresh) => `<div class="p ${no ? 'no' : ''} ${fresh ? 'rise d1' : ''}"><span>${name}</span><em>${amt}</em></div>`;
   const left = 3 - paid.length;
   return `<div class="share ${cls}"><div class="tot">60,000원 / 4명</div>
-    <div class="got">${paid.length + 1}명에게 ${(15000 * (paid.length + 1)).toLocaleString('ko-KR')}원 받았어요</div>
     ${row('나(빵장)', '15,000원')}${paid.map((n, i) => row(n, '15,000원', false, paid.length > 1 && i === paid.length - 1)).join('')}
     ${Array.from({ length: left }, (_, i) => row(`친구 ${i + 1}`, '아직 안 받았어요', true)).join('')}</div>`;
 };
@@ -319,13 +313,17 @@ const flightPage = ({ tags = '', mid = '', btn = '' } = {}) => `
     ${detailFoot()}
   </div>`;
 
-const amountPage = (to) => `
+const amountPage = (to, confirm = false) => `
   <div class="page">${status()}${bar('김무지', '카카오뱅크 ··4321', '‹', '취소')}
     <div class="body">
       <div class="amount"><b>550,000원</b><small>55만원</small></div>
-      <div class="sel"><span>생활통장 ··1234</span><span>⌄</span></div>
+      <div class="sel"><span>생활통장(1234): 1,250,000원</span><span>⌄</span></div>
+      ${confirm ? `<div class="rise">
+        <div class="mark"><span>받는 분에게 표기 ⓘ</span><b>박하나</b></div>
+        <div class="mark"><span>나에게 표기</span><span class="ph">미입력시 수취인명</span></div>
+        <div class="more"><span>+ 추가이체</span><u>더보기</u></div></div>` : `
       <div class="quick"><span>+1만</span><span>+5만</span><span>+10만</span><span>전액</span></div>
-      <div class="keys">${['1','2','3','4','5','6','7','8','9','00','0','⌫'].map(k => `<span>${k}</span>`).join('')}</div>
+      <div class="keys">${['1','2','3','4','5','6','7','8','9','00','0','⌫'].map(k => `<span>${k}</span>`).join('')}</div>`}
     </div>
     <div class="foot"><button class="btn ${to ? 'hint' : ''}" ${to ? `data-to="${to}"` : ''}>다음</button></div>
   </div>`;
@@ -409,7 +407,7 @@ const S = {
       d4: { anim: 'up', html: () => `
         <div class="page">${status()}
           <div class="body dt">
-            <div class="dt-tag"><b>#1/N빵나누기</b></div>
+            <div class="dt-tag"><b>#함께먹음</b></div>
             <h2>이네오</h2>
             <div class="memo-line">메모할 수 있어요 (최대 20자) ✎</div>
             <div class="hr"></div>
@@ -422,7 +420,7 @@ const S = {
           </div>
           ${detailFoot()}
         </div>`,
-        note: ['친구가 빵나누기 링크로 보낸 입금을 연다', '입금 상세가 올라오고, 결제로 가는 줄이 떠오른다', '입금에 "화로상회 판교점에서 나눠 받은 돈"이 붙는다', '지금은 어느 결제의 돈인지 표시가 없다. 빵나누기로 온 돈은 출처가 확실하니 묻지 않고 잇는다'] },
+        note: ['친구가 빵나누기 링크로 보낸 입금을 연다', '입금 상세가 올라오고, 결제로 가는 줄이 떠오른다', '입금에 #함께먹음과 "화로상회 판교점에서 나눠 받은 돈"이 붙는다', '지금은 어느 결제의 돈인지 표시가 없다. 빵나누기로 온 돈은 출처가 확실하니 묻지 않고 잇는다'] },
       d5: { anim: 'up', next: 'd6', html: () => dinnerPage({ tags: '<b>#함께먹음</b>', share: shareBox(['이네오', '정프로도']) }),
         note: ['줄을 누른다', '결제 상세가 올라오고, 새로 보낸 친구 줄이 떠오른다', '누가 얼마를 보냈는지 원래 결제에 쌓인다. 링크라 아직 안 보낸 사람은 "친구 1"로 보인다', '돈이 들어올 때마다 결제가 채워진다. 지금 앱에 없는 부분이다'] },
       d6: { anim: 'push', html: () => listPage(`
@@ -430,34 +428,37 @@ const S = {
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
           <div class="aipill sm rise d1 hint" data-to="d6s">${spark()}화로상회에서 나눠 받은 돈인가요?</div>
           <div class="day">12.05</div>
-          <div class="grp">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-60,000원', '받는 중 30,000원')}
-            <div class="sub"><span>이네오<i>12.05</i></span><span>+15,000원</span></div>
-            <div class="sub"><span>정프로도<i>12.05</i></span><span>+15,000원</span></div></div>
+          ${tx('정프로도', '22:41<u>#함께먹음</u>', '+15,000원', '1,220,000원')}
+          ${tx('이네오', '21:10<u>#함께먹음</u>', '+15,000원', '1,205,000원')}
+          ${tx('화로상회 판교점', '19:42<u>#체크카드</u><u>#함께먹음</u>', '-60,000원', '1,190,000원')}
           ${restRows}`),
-        note: ['하루 뒤 거래내역을 연다', '내역이 밀려 들어오고, 묻는 버튼이 이어서 떠오른다', '계좌로 그냥 보낸 15,000원 아래에 "화로상회에서 나눠 받은 돈인가요?"', '빵나누기 밖에서 온 돈은 출처를 모르니 묻는다. 함께 먹은 결제 뒤 며칠 안에 들어온 돈만 묻는다. 답한 사람 수만큼 받으면 더 묻지 않는다'] },
-      d6s: { anim: 'dialog', html: () => S.D.states.d6.html().replace(' rise d1 hint" data-to="d6s"', '"') + `
+        note: ['하루 뒤 거래내역을 연다', '내역이 밀려 들어오고, 묻는 버튼이 이어서 떠오른다. 빵나누기로 받은 두 건에는 이미 #함께먹음이 붙어 있다', '계좌로 그냥 보낸 15,000원 아래에 "화로상회에서 나눠 받은 돈인가요?"', '빵나누기 밖에서 온 돈은 출처를 모르니 묻는다. 함께 먹은 결제 뒤 며칠 안에 들어온 돈만 묻는다. 답한 사람 수만큼 받으면 더 묻지 않는다'] },
+      d6s: { anim: 'sheet', html: () => S.D.states.d6.html().replace(' rise d1 hint" data-to="d6s"', '"') + `
         <div class="dim"></div>
-        <div class="dialog"><h3>최춘식님이 보낸 15,000원,<br>화로상회 판교점에서<br>나눠 받은 돈인가요?</h3>
+        <div class="sheet"><h3>최춘식님이 보낸 15,000원,<br>화로상회 판교점에서 나눠 받은 돈인가요?</h3>
           <p>함께 드신 결제 다음 날 들어온 돈이라 여쭤봐요</p>
-          <div class="row"><button class="btn gray" data-to="d6x">아니요</button><button class="btn hint" data-to="d7">맞아요</button></div></div>`,
-        note: ['AI 제안 버튼을 누른다', '대화상자가 나타난다', '누가 보낸 얼마를 어느 결제에 이을지 한 문장으로 묻는다', '확실하면 묶고, 애매하면 묻고, 모르면 짐작하지 않는다'] },
+          <div class="row"><button class="btn gray" data-to="d6x">아니요</button><button class="btn hint" data-to="d7">맞아요</button></div>
+          <button class="stop">다음부터 묻지 않기</button>
+        </div>`,
+        note: ['AI 제안 버튼을 누른다', '바텀시트가 올라온다', '누가 보낸 얼마를 어느 결제에 이을지 한 문장으로 묻는다', '확실하면 묶고, 애매하면 묻고, 모르면 짐작하지 않는다'] },
       d6x: { anim: 'none', html: () => listPage(`
           <div class="day">12.06</div>
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
           <div class="day">12.05</div>
-          <div class="grp">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-60,000원', '받는 중 30,000원')}
-            <div class="sub"><span>이네오<i>12.05</i></span><span>+15,000원</span></div>
-            <div class="sub"><span>정프로도<i>12.05</i></span><span>+15,000원</span></div></div>
+          ${tx('정프로도', '22:41<u>#함께먹음</u>', '+15,000원', '1,220,000원')}
+          ${tx('이네오', '21:10<u>#함께먹음</u>', '+15,000원', '1,205,000원')}
+          ${tx('화로상회 판교점', '19:42<u>#체크카드</u><u>#함께먹음</u>', '-60,000원', '1,190,000원')}
           ${restRows}`),
-        note: ['[아니요]를 누른다', '대화상자가 닫히고 AI 제안 버튼이 사라진다', '입금은 그대로 남는다', '틀린 추정을 고친 뒤에는 다시 묻지 않는다'] },
+        note: ['[아니요]를 누른다', '시트가 내려가고 AI 제안 버튼이 사라진다', '입금은 그대로 남는다', '틀린 추정을 고친 뒤에는 다시 묻지 않는다'] },
       d7: { anim: 'none', html: () => listPage(`
+          <div class="day">12.06</div>
+          ${tx('최춘식', '09:12<u class="morph">#함께먹음</u>', '+15,000원', '1,235,000원')}
           <div class="day">12.05</div>
-          <div class="grp rise">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-15,000원', '결제 60,000원 중 내 몫').replace('<small>결제', '<small class="mine">결제')}
-            <div class="sub"><span>이네오<i>12.05</i></span><span>+15,000원</span></div>
-            <div class="sub"><span>정프로도<i>12.05</i></span><span>+15,000원</span></div>
-            <div class="sub"><span>최춘식<i>12.06</i></span><span>+15,000원</span></div></div>
+          ${tx('정프로도', '22:41<u>#함께먹음</u>', '+15,000원', '1,220,000원')}
+          ${tx('이네오', '21:10<u>#함께먹음</u>', '+15,000원', '1,205,000원')}
+          ${tx('화로상회 판교점', '19:42<u>#체크카드</u><u>#함께먹음</u>', '-60,000원', '1,190,000원')}
           ${restRows}`),
-        note: ['[맞아요]를 누른다', '대화상자가 닫히고, 입금이 결제 묶음 안으로 들어간다. 금액은 내 몫 -15,000원으로 바뀐다', '결제와 받은 돈 세 건이 한 줄로 묶인다. 받은 날은 줄마다 적힌다', '실제로 나간 60,000원도 같은 줄에 적어 통장 잔액과 맞춰 볼 수 있다'] },
+        note: ['[맞아요]를 누른다', '시트가 내려가고, 입금 줄에 #함께먹음이 붙는다', '결제와 받은 돈 세 건이 같은 해시태그로 이어진다. 금액과 잔액은 그대로다', '거래내역은 통장 기록이라 금액을 바꾸지 않는다. 누가 얼마를 보냈는지는 결제 상세의 나눠 받기 칸에서 본다'] },
     },
   },
   C: {
@@ -467,20 +468,19 @@ const S = {
     order: ['c1', 'c2', 'c3', 'c3d', 'c4', 'c5', 'c6'],
     states: {
       c1: { anim: 'fade', html: () => amountPage('c2'),
-        note: ['이번 달 월세를 넣고 [다음]을 누른다', '지금 앱과 같다', '확인 단계가 뜬다', '익숙한 흐름에는 끼어들지 않는다'] },
-      c2: { anim: 'sheet', html: () => amountPage('') + `
-        <div class="dim"></div>
-        <div class="sheet"><h3>김무지님에게<br>550,000원 보낼까요?</h3><p>받는 계좌: 카카오뱅크 ··4321</p>
-          <div class="row"><button class="btn gray">취소</button><button class="btn hint" data-to="c3">이체하기</button></div></div>`,
-        note: ['[이체하기]를 누른다', '확인 시트가 올라온다', '완료 화면으로 바뀐다', '지금 앱과 같다'] },
+        note: ['이번 달 월세 금액을 넣는다', '지금 앱 그대로다', '550,000원이 들어간다', '익숙한 흐름에는 끼어들지 않는다'] },
+      c2: { anim: 'none', html: () => amountPage('c3', true),
+        note: ['[다음]을 누른다', '키패드가 내려가고, 같은 화면에 받는 분에게 표기와 나에게 표기 칸이 나온다', '[다음]을 누르면 인증을 거쳐 이체된다', '지금 앱 그대로다'] },
       c3: { anim: 'fade', ai: 'c3', html: () => donePage(`<div class="memo rise d1">💬 메모입력..</div><br>${aiWait()}`, ''),
         note: ['아무것도 누르지 않는다', '메모 칸 아래에서 AI가 이체 기록을 살펴본 뒤, AI 제안 버튼이 떠오른다', '"월세로 보내셨나요?" 버튼 하나', '추정이니까 먼저 묻는다. 이 단계에서는 아직 기능을 권하지 않는다'] },
-      c3d: { anim: 'dialog', html: () => donePage(`<div class="memo">💬 메모입력..</div><br><div class="aipill">${spark()}월세로 보내셨나요?</div>`, '') + `
+      c3d: { anim: 'sheet', html: () => donePage(`<div class="memo">💬 메모입력..</div><br><div class="aipill">${spark()}월세로 보내셨나요?</div>`, '') + `
         <div class="dim"></div>
-        <div class="dialog"><h3>김무지님께 보낸 550,000원,<br>월세인가요?</h3>
+        <div class="sheet"><h3>김무지님께 보낸 550,000원,<br>월세인가요?</h3>
           <p>9월부터 매달 25일, 같은 분께 같은 금액을 보냈어요</p>
-          <div class="row"><button class="btn gray" data-to="c3x">아니요</button><button class="btn hint" data-to="c4">맞아요</button></div></div>`,
-        note: ['AI 제안 버튼을 누른다', '대화상자가 나타난다', '왜 그렇게 짐작했는지 한 줄과 [아니요] [맞아요]', '추정의 근거를 밝히고 사용자에게 확인받는다'] },
+          <div class="row"><button class="btn gray" data-to="c3x">아니요</button><button class="btn hint" data-to="c4">맞아요</button></div>
+          <button class="stop">다음부터 묻지 않기</button>
+        </div>`,
+        note: ['AI 제안 버튼을 누른다', '바텀시트가 올라온다', '왜 그렇게 짐작했는지 한 줄과 [아니요] [맞아요]', '추정의 근거를 밝히고 사용자에게 확인받는다'] },
       c3x: { anim: 'sheet', html: () => donePage(`<div class="memo">💬 메모입력..</div>`, '') + `
         <div class="dim"></div>
         <div class="sheet"><h3>무슨 돈이에요?</h3><p>알려 주시면 메모에 그대로 기록해요</p>
@@ -533,18 +533,20 @@ const S = {
     states: {
       e0: { anim: 'fade', ai: 'e0', html: () => flightList(aiWaitRow()),
         note: ['항공권을 결제하고 거래내역을 연다', '거래내역은 지금 앱 그대로다. AI가 결제를 살펴본 뒤, 항공권 결제 줄 바로 아래에 AI 제안 버튼이 떠오른다', '"해외로 떠나시나요?" 버튼 하나', '밥값과 같은 자리에서 묻는다. 항공권 결제만으로는 국내선인지 해외인지 알 수 없다'] },
-      e1s: { anim: 'dialog', html: () => flightList(`<div class="aipill sm">${spark()}해외로 떠나시나요?</div>`) + `
+      e1s: { anim: 'sheet', html: () => flightList(`<div class="aipill sm">${spark()}해외로 떠나시나요?</div>`) + `
         <div class="dim"></div>
-        <div class="dialog"><h3>하늘길항공에서 결제한 620,000원,<br>해외로 가는 항공권인가요?</h3>
+        <div class="sheet"><h3>하늘길항공에서 결제한 620,000원,<br>해외로 가는 항공권인가요?</h3>
           <p>항공사에서 결제한 돈이라 여쭤봐요</p>
-          <div class="row"><button class="btn gray" data-to="e1x">아니요</button><button class="btn hint" data-to="e2">맞아요</button></div></div>`,
-        note: ['AI 제안 버튼을 누른다', '대화상자가 나타난다', '해외로 가는 항공권인지 하나만 묻는다', '[아니요] [맞아요] 한 번으로 끝나게 질문을 하나로 줄인다. 해외로 가는지만 알면 외화통장을 권할 수 있다'] },
+          <div class="row"><button class="btn gray" data-to="e1x">아니요</button><button class="btn hint" data-to="e2">맞아요</button></div>
+          <button class="stop">다음부터 묻지 않기</button>
+        </div>`,
+        note: ['AI 제안 버튼을 누른다', '바텀시트가 올라온다', '해외로 가는 항공권인지 하나만 묻는다', '[아니요] [맞아요] 한 번으로 끝나게 질문을 하나로 줄인다. 해외로 가는지만 알면 외화통장을 권할 수 있다'] },
       e1x: { anim: 'none', html: () => flightList(),
-        note: ['[아니요]를 누른다', '대화상자가 닫히고 AI 제안 버튼이 사라진다', '기능은 권하지 않는다', '틀린 추천을 한 번 더 하지 않는다'] },
+        note: ['[아니요]를 누른다', '시트가 내려가고 AI 제안 버튼이 사라진다', '기능은 권하지 않는다', '틀린 추천을 한 번 더 하지 않는다'] },
       e2: { anim: 'up', html: () => flightPage({ tags: '<b>#해외</b>',
           btn: `<button class="obtn hint" data-to="e3">외화 미리 바꾸기</button>
                 <div class="why rise d1" style="font-size:14px;color:var(--v)">외화통장에서 바꾸면 <b style="color:var(--in)">환율 우대</b>를 받아요</div>` }),
-        note: ['[맞아요]를 누른다', '대화상자가 닫히며 이 결제의 상세가 올라온다. 제목 위에 #해외가 붙고, [1/N 빵나누기] 자리에 [외화 미리 바꾸기]가 놓인다', '버튼 아래 한 줄: 외화통장에서 바꾸면 환율 우대를 받아요', '공항에서 급하게 바꾸기 전에, 결제한 그 자리에서 알려 준다. 밥값·월세와 같은 버튼 자리를 쓴다'] },
+        note: ['[맞아요]를 누른다', '시트가 내려가며 이 결제의 상세가 올라온다. 제목 위에 #해외가 붙고, [1/N 빵나누기] 자리에 [외화 미리 바꾸기]가 놓인다', '버튼 아래 한 줄: 외화통장에서 바꾸면 환율 우대를 받아요', '공항에서 급하게 바꾸기 전에, 결제한 그 자리에서 알려 준다. 밥값·월세와 같은 버튼 자리를 쓴다'] },
       e3: { anim: 'push', html: () => `
         <div class="page">${status()}${bar('외화통장', '', '‹', '취소')}
           <div class="body">
