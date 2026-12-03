@@ -79,15 +79,18 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .ai-wait{display:inline-flex;align-items:center;gap:7px;margin-top:20px;font-size:13.5px;color:var(--h)}
 .ai-wait .spark{animation:spin 1.2s linear infinite}
 
-/* 나눠 받기 (회색 상자 + 라벨-값 줄) */
-.share{background:var(--box);border-radius:12px;padding:12px 14px;margin-top:18px}
-.share .hd{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
-.share .hd span:last-child{font-weight:500;color:var(--l)}
-.pbar{height:6px;border-radius:3px;background:#E2E3E3;overflow:hidden;margin:10px 0 4px}
-.pbar i{display:block;height:100%;background:var(--y)}
-.who{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;color:var(--v)}
-.who em{font-style:normal;color:var(--in);font-weight:600}
-.who em.no{color:var(--h);font-weight:500}
+/* 나눠 받기 (실제 빵나누기 상세내역: "금액 / 사람 수", 파란 받은 돈 줄, 받았어요·안 받았어요, 빵 아이콘, 완료하기) */
+.share{margin-top:14px;border-top:1px solid var(--line);padding-top:16px}
+.share .tot{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.share .got{font-size:13px;color:var(--in);margin-top:3px}
+.share .sec2{font-size:13px;font-weight:700;color:var(--l);margin:16px 0 4px}
+.share .p{display:flex;align-items:center;gap:12px;padding:6px 0}
+.share .av{width:36px;height:36px;border-radius:50%;background:#F1F1F1;display:grid;place-items:center;font-size:17px;flex:none}
+.share .av.me{background:#FFF4B8}
+.share .p div{flex:1}
+.share .p small{display:block;font-size:13px;color:var(--v)}
+.share .p b{font-size:15.5px;font-weight:700}
+.share .fin{font-size:12.5px;background:var(--box);border-radius:8px;padding:7px 11px;color:var(--k)}
 
 /* 빵나누기 자리 (다시 그리지 않음) */
 .as-is{margin-top:26px;border:1.5px dashed var(--bd);border-radius:14px;padding:20px;background:var(--box)}
@@ -114,6 +117,8 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .sub span:first-child{position:relative}
 .sub span:first-child:before{content:"";position:absolute;left:-9px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--h)}
 .sub span:last-child{color:var(--in)}
+.sub i{font-style:normal;color:var(--h);margin-left:6px}
+.why .tl{margin-left:10px}
 
 /* 송금 */
 .amount{text-align:center;padding:58px 0 6px}
@@ -170,6 +175,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .fld{background:var(--box);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14.5px}
 .fld span:first-child{color:var(--l)}
 .fld b{font-size:16px}
+.fld div{text-align:right}
 .fld .ph{color:var(--h);font-weight:500}
 .fld small{display:block;text-align:right;font-size:11.5px;color:var(--in);margin-top:2px}
 .yn{display:flex;gap:6px}.yn i{font-style:normal;font-size:13px;border:1px solid var(--bd);border-radius:999px;padding:4px 10px;background:#fff}.yn i.on{border-color:var(--k)}
@@ -214,14 +220,16 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .trio div{border-left:3px solid var(--line);padding:2px 0 2px 12px}
 .trio b{display:block;font-size:11px;color:#888;font-weight:700}
 .trio p{font-size:14px;line-height:1.55;margin-top:2px}
+.trio p + p{margin-top:4px}
 .trio div.why2{border-color:var(--y)}
-.rules h3{font-size:14px;font-weight:800}
-.rules ol{margin-top:10px;padding-left:18px;display:grid;gap:6px}
-.rules li{font-size:13px;line-height:1.55;color:var(--l)}
-.rules li b{color:var(--k)}
-.nav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.pain{margin-top:10px;padding-left:18px;display:grid;gap:4px}
+.pain li{font-size:14px;line-height:1.5;color:var(--v)}
+.nav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
 .nav button{padding:9px 14px;border-radius:10px;background:var(--box);font-size:13px;font-weight:600}
-.nav button.next{background:var(--k);color:#fff}
+.nav button.next{background:var(--hot);color:#fff;padding:11px 16px;font-size:14px;animation:pulse 1.4s ease-out infinite}
+.nav button.next b{display:inline-block;margin-left:4px;animation:nudge 1s ease-in-out infinite}
+.nav .tip{width:100%;font-size:12.5px;color:var(--hot);font-weight:600}
+@keyframes nudge{50%{transform:translateX(4px)}}
 @media (max-width:420px){.phone{transform:scale(.9);transform-origin:top center;margin-bottom:-78px}}
 </style>
 </head>
@@ -241,14 +249,6 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
   <div class="phone"><div class="screen" id="screen"></div></div>
   <aside class="notes">
     <div class="card" id="note"></div>
-    <div class="card rules">
-      <h3>디자인 규칙</h3>
-      <ol>
-        <li><b>이미 있는 자리를 빼앗지 않는다.</b> 완료 화면의 광고 자리는 광고주와의 이해관계가 얽혀 있고 회사 수익 모델과 바로 이어지니 그대로 둔다. 메모 줄, [1/N 빵나누기] 버튼, AI 제안 버튼처럼 이미 있는 자리와 모양만 쓴다.</li>
-        <li><b>목적을 확인받은 뒤에만 기능을 권한다.</b> 먼저 "무슨 돈인지"를 묻고, 사용자가 맞다고 해야 다음으로 간다.</li>
-        <li><b>하나만, 이유와 함께.</b> 권하는 기능은 한 번에 하나이고, 왜 보이는지 한 줄로 밝힌다.</li>
-      </ol>
-    </div>
   </aside>
 </div>
 
@@ -263,6 +263,15 @@ const bar = (t, sub = '', lt = '‹', rt = '') =>
   `<div class="bar"><span class="lt">${lt}</span><span class="t">${t}${sub ? `<small>${sub}</small>` : ''}</span><span class="rt">${rt}</span></div>`;
 const detailFoot = (to) => `<div class="foot"><button class="btn navy share-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg></button><button class="btn" ${to ? `data-to="${to}"` : ''}>확인</button></div>`;
 const aiWait = () => `<div class="ai-wait" data-ai>${spark()}이 거래를 살펴보고 있어요</div>`;
+// 나눠 받기: 실제 빵나누기 상세내역 모양을 결제 상세 안에 줄여 넣음. paid: 돈을 보낸 친구 이름(마지막 사람이 새로 들어옴)
+const shareBox = (paid, cls = '') => {
+  const who = (name, me, fresh, done) => `<div class="p ${fresh ? 'rise d1' : ''}"><span class="av ${me ? 'me' : ''}">🍞</span><div><small>${name}</small><b>15,000원</b></div>${done ? '' : '<span class="fin">완료하기</span>'}</div>`;
+  const left = 3 - paid.length;
+  return `<div class="share ${cls}"><div class="tot">60,000원 / 4명</div>
+    <div class="got">${paid.length + 1}명에게 ${(15000 * (paid.length + 1)).toLocaleString('ko-KR')}원 받았어요</div>
+    <div class="sec2">받았어요</div>${who('나(빵장)', true, false, true)}${paid.map((n, i) => who(n, false, paid.length > 1 && i === paid.length - 1, true)).join('')}
+    <div class="sec2">안 받았어요</div>${Array.from({ length: left }, (_, i) => who(`친구 ${i + 1}`, false, false, false)).join('')}</div>`;
+};
 
 // 장면 1: 식당 카드 결제 상세 (실제 카드 결제 상세 순서)
 // tags: 제목 위 해시태그, mid: [1/N 빵나누기] 바로 위 (AI 제안 버튼 자리), share: 나눠 받기 상자, btn: [1/N 빵나누기] 자리
@@ -333,7 +342,8 @@ const transferRow = (ask) => `
 const S = {
   D: {
     name: '1 · 나눠 낸 밥값 (대표)',
-    q: '여럿이 먹고 내가 결제한 뒤 친구들이 각자 몫을 보내 주면, 결제 60,000원과 입금 15,000원 세 번이 따로 찍힌다. 빵나누기로 받아도 "어느 결제를 나눈 돈인지"는 어디에도 남지 않는다(12/1 직접 받아 보고 확인). 내가 실제로 쓴 돈이 보이지 않고, 받은 돈은 수입처럼 보인다.',
+    q: '나눠 낸 밥값이 통장에서 흩어진다',
+    pain: ['결제 60,000원과 입금 15,000원 세 번이 따로 찍힌다', '빵나누기로 받아도 어느 결제의 돈인지 남지 않는다', '내가 쓴 돈은 안 보이고, 받은 돈은 수입처럼 보인다'],
     order: ['d0', 'd1', 'd1s', 'd2', 'd2b', 'd3', 'd4', 'd5', 'd6', 'd6s', 'd7'],
     states: {
       d0: { anim: 'fade', html: () => listPage(`
@@ -342,7 +352,7 @@ const S = {
           ${restRows}`),
         note: ['어젯밤 결제한 식당 거래를 누른다', '지금 앱과 같다. 거래내역에는 아이콘 없이 이름, 시간, 해시태그, 금액, 잔액만 있다', '거래 상세가 열린다', '사용자가 이미 궁금해서 여는 화면에서 돕는다. 거래내역 목록에는 끼어들지 않는다'] },
       d1: { anim: 'up', ai: 'd1', html: () => dinnerPage({ mid: aiWait() }),
-        note: ['아무것도 누르지 않는다', '상세가 0.3초 동안 아래에서 올라온다(지금 앱과 같은 방식, 녹화로 잰 값). [1/N 빵나누기] 버튼 바로 위에서 AI가 0.9초 동안 결제를 살펴본 뒤, AI 제안 버튼이 0.24초 동안 떠오른다', '"여럿이 함께 드셨나요?" 버튼 하나', '[1/N 빵나누기] 버튼은 지금도 이 화면에 늘 있다. 없는 것은 "지금이 그 버튼이 필요한 순간"이라고 알아채는 일이다. 이 버튼은 모임통장의 "밀린 회비 바로 납부할까요?"와 같은 모양이라 새 자리를 만들지 않는다'] },
+        note: ['아무것도 누르지 않는다', '상세가 0.3초 동안 아래에서 올라온다(지금 앱과 같음). AI가 0.9초 동안 결제를 살펴본 뒤 AI 제안 버튼이 떠오른다', '"여럿이 함께 드셨나요?" 버튼 하나', '[1/N 빵나누기] 버튼은 지금도 이 화면에 있다. 없는 것은 "지금이 필요한 순간"이라는 신호다. 버튼 모양은 모임통장의 "밀린 회비 바로 납부할까요?"와 같다'] },
       d1s: { anim: 'sheet', html: () => dinnerPage({ mid: `<div class="aipill">${spark()}여럿이 함께 드셨나요?</div>` }) + `
         <div class="dim"></div>
         <div class="sheet" id="split-sheet"><h3>여럿이 함께 드셨나요?</h3>
@@ -351,13 +361,13 @@ const S = {
           <div class="row"><button class="btn gray" data-to="d1x">혼자 먹었어요</button><button class="btn ${N === 4 ? 'hint' : ''}" ${N === 4 ? 'data-to="d2"' : N ? 'data-demo' : 'disabled'}>${N ? `${N}명이 나눠요` : '네, 함께요'}</button></div>
           <button class="stop">다음부터 묻지 않기</button>
         </div>`,
-        note: ['AI 제안 버튼을 누르고, 사람 수를 고른다', '바텀시트가 0.26초 동안 아래에서 올라오고 뒤가 어두워진다. 사람 수 칩(2·3·4·5명 이상)을 고르면 한 명당 금액과 노랑 버튼 글자("4명이 나눠요")가 바로 바뀐다. [5명 이상]을 고르면 칩 아래에 계산기 입력 칸 모양의 줄이 열리고 [−][+]로 5~30명을 정한다. 고르기 전 노랑 버튼은 멈춤 상태', '돌려받을 돈이 숫자로 먼저 보인다. 시연 이야기는 4명 기준이라, 다른 수를 고르면 금액과 버튼 글자만 바뀌고 다음 장면으로는 4명일 때만 넘어간다', '나눠 낼지는 사용자만 안다. 그래서 기능을 권하기 전에 먼저 묻는다. 1차 테스트에서 "평소보다 6배"는 감시로 읽혀서, 소비 습관을 말로 꺼내지 않는다'] },
-      d1x: { anim: 'none', html: () => dinnerPage({ tags: '<b>#혼자</b>', mid: `<div class="why morph" style="text-align:left">알려 주셔서 고마워요 · <span class="tl" data-to="d1">되돌리기</span></div>` }),
-        note: ['[혼자 먹었어요]를 누른다', '시트가 내려가고, 제목 위에 #혼자가 붙는다', '기능은 권하지 않는다. 잘못 눌렀으면 [되돌리기]', '고친 뒤에는 권하지 않는다. "다음부터 안 묻기"는 사용자가 정하게 한다(2차 테스트에서 "내가 정한 적 없다"는 반응)'] },
+        note: ['AI 제안 버튼을 누르고, 사람 수를 고른다', '바텀시트가 0.26초 동안 올라온다. 사람 수를 고르면 한 명당 금액과 버튼 글자가 바로 바뀐다. 5명 이상은 [−][+]로 정한다', '돌려받을 돈이 숫자로 먼저 보인다. 시연은 4명 기준이다', '나눠 낼지는 사용자만 안다. 그래서 권하기 전에 먼저 묻는다. 소비 습관은 말로 꺼내지 않는다(1차 테스트에서 감시로 읽힘)'] },
+      d1x: { anim: 'none', html: () => dinnerPage({ tags: '<b>#혼자</b>', mid: `<div class="why morph" style="text-align:left">알려 주셔서 고마워요<span class="tl" data-to="d1">되돌리기</span></div>` }),
+        note: ['[혼자 먹었어요]를 누른다', '시트가 내려가고 제목 위에 #혼자가 붙는다', '기능은 권하지 않는다. 잘못 눌렀으면 [되돌리기]', '"다음부터 묻지 않기"는 사용자가 정한다(2차 테스트 반응)'] },
       d2: { anim: 'none', html: () => dinnerPage({ tags: '<b>#함께먹음</b>',
           btn: `<button class="obtn hint" data-to="d2b">1/N 빵나누기</button>
                 <div class="why rise d1" style="font-size:14px;color:var(--v)">똑같이 나누면 한 명당 <b style="color:var(--in)">${won(each())}</b>씩, 모두 <b style="color:var(--in)">${won(each() * (N - 1))}</b>을 돌려받아요</div>` }),
-        note: ['[4명이 나눠요]를 누른다', '시트가 내려가고 제목 위에 #함께먹음이 붙는다. AI 제안 버튼이 있던 자리에 늘 있던 [1/N 빵나누기] 버튼이 오고, 0.12초 뒤 버튼 아래에 돌려받을 돈이 파란 숫자로 떠오른다', '버튼은 지금 앱 그대로다. 달라지는 것은 버튼 아래 한 줄: "똑같이 나누면 한 명당 15,000원씩, 모두 45,000원을 돌려받아요"', '빵나누기의 매력은 "돈을 돌려받는다"는 것이다. 그래서 설명 대신 돌려받을 금액을 숫자로 보여 준다. 실제로는 누가 더 먹었을 수도 있어서 "똑같이 나누면"을 붙여 추정임을 밝힌다(빵나누기에서 사람마다 고칠 수 있다). 결제 금액은 위에 이미 있어서 버튼에 다시 쓰지 않는다'] },
+        note: ['[4명이 나눠요]를 누른다', '제목 위에 #함께먹음이 붙는다. AI 제안 버튼 자리에 늘 있던 [1/N 빵나누기]가 오고, 아래에 돌려받을 돈이 떠오른다', '버튼은 그대로다. 아래 한 줄만 더한다', '빵나누기의 매력은 돈을 돌려받는 것이다. 그래서 설명 대신 금액을 보여 준다. 누가 더 먹었을 수 있어 "똑같이 나누면"을 붙인다'] },
       d2b: { anim: 'push', html: () => `
         <div class="page">${status()}${bar('1/N 빵나누기', '', '‹', '취소')}
           <div class="body">
@@ -367,12 +377,9 @@ const S = {
           </div>
           <div class="foot"><button class="btn hint" data-to="d3">링크 공유</button></div>
         </div>`,
-        note: ['버튼을 누른다', '지금 앱의 빵나누기가 0.28초 동안 옆에서 밀려 들어온다', '금액 → 사람 수 → 금액 나누기 → 링크 공유. 사람마다 다른 금액, 다른 은행 친구도 이미 된다', '이미 잘 되어 있는 흐름은 다시 만들지 않는다. 설계는 이 앞(언제 꺼낼지)과 뒤(받은 돈을 어떻게 이을지)에만 한다'] },
-      d3: { anim: 'fade', next: 'd4', html: () => dinnerPage({ tags: '<b>#함께먹음</b>',
-          share: `<div class="share rise"><div class="hd"><span>나눠 받기</span><span>0 / 3명</span></div>
-            <div class="pbar"><i style="width:0%"></i></div>
-            <div class="who"><span>받은 돈</span><em class="no">0원 / 45,000원</em></div></div>` }),
-        note: ['링크 공유를 마치고 결제 상세로 돌아온다', '결제 상세로 되돌아오며 "나눠 받기" 상자가 0.24초 동안 떠오른다', '이 결제에 받을 돈 45,000원이 붙는다', '지금 앱은 요청을 보낸 뒤에도 원래 결제에 아무 변화가 없다(녹화로 확인). 결제가 "받을 돈이 남은 상태"를 기억하게 한다'] },
+        note: ['버튼을 누른다', '지금 앱의 빵나누기가 0.28초 동안 옆에서 밀려 들어온다', '금액, 사람 수, 나누는 방법, 링크 공유. 다른 은행 친구도 이미 된다', '잘 되어 있는 흐름은 다시 만들지 않는다. 설계는 이 앞(언제 꺼낼지)과 뒤(받은 돈을 어떻게 이을지)에만 한다'] },
+      d3: { anim: 'fade', next: 'd4', html: () => dinnerPage({ tags: '<b>#함께먹음</b>', share: shareBox([], 'rise') }),
+        note: ['링크 공유를 마치고 결제 상세로 돌아온다', '빵나누기 상세내역과 같은 모양의 칸이 0.24초 동안 떠오른다', '이 결제에 "60,000원 / 4명"과 아직 안 보낸 친구가 붙는다', '지금은 요청을 보내도 원래 결제에 변화가 없다(녹화로 확인). 결제가 받을 돈을 기억하게 한다. 모양은 새로 만들지 않고 빵나누기 상세내역을 그대로 가져왔다'] },
       d4: { anim: 'up', html: () => `
         <div class="page">${status()}
           <div class="body dt">
@@ -384,19 +391,14 @@ const S = {
             <div class="r"><span>거래구분</span><span>일반입금</span></div>
             <div class="r in"><span>거래금액</span><span>15,000원</span></div>
             <div class="r"><span>거래 후 잔액</span><span>1,205,000원</span></div>
-            <div class="lrow rise d1 hint" data-to="d5">화로상회 판교점 나눠 받은 돈 · 1 / 3명</div>
+            <div class="lrow rise d1 hint" data-to="d5">화로상회 판교점에서 나눠 받은 돈</div>
             <div class="lrow" style="margin-top:0;border-top:0">\`이네오\` 검색하기</div>
           </div>
           ${detailFoot()}
         </div>`,
-        note: ['친구가 빵나누기 링크로 보낸 입금을 연다', '입금 상세가 0.3초 동안 아래에서 올라오고, 결제로 가는 줄 링크가 0.12초 뒤 떠오른다', '입금에 "화로상회 판교점 나눠 받은 돈"이 붙고, 원래 결제로 바로 갈 수 있다', '지금은 받은 사람·보낸 사람 내역 모두 어느 결제의 돈인지 표시가 없다(직접 받아 보고 확인). 빵나누기로 온 돈은 은행이 출처를 안다고 보고 묻지 않고 잇는다(전제)'] },
-      d5: { anim: 'up', next: 'd6', html: () => dinnerPage({ tags: '<b>#함께먹음</b>',
-          share: `<div class="share"><div class="hd"><span>나눠 받기</span><span>2 / 3명</span></div>
-            <div class="pbar"><i class="grow" style="width:66%"></i></div>
-            <div class="who"><span>이네오</span><em>+15,000원</em></div>
-            <div class="who rise d1"><span>정프로도</span><em>+15,000원</em></div>
-            <div class="who"><span>1명</span><em class="no">아직</em></div></div>` }),
-        note: ['줄 링크를 누른다', '결제 상세가 아래에서 올라오고, 노란 막대가 0.4초 동안 33%에서 66%로 차오르며 새로 받은 사람 줄이 떠오른다', '누가 얼마를 보냈는지가 원래 결제에 쌓인다. 링크라 아직 안 보낸 사람은 이름 대신 "1명"', '돈이 들어올 때마다 결제가 채워진다. 이 흐름이 지금 앱에 없는 부분이다'] },
+        note: ['친구가 빵나누기 링크로 보낸 입금을 연다', '입금 상세가 0.3초 동안 올라오고, 결제로 가는 줄이 떠오른다', '입금에 "화로상회 판교점에서 나눠 받은 돈"이 붙는다', '지금은 어느 결제의 돈인지 표시가 없다. 빵나누기로 온 돈은 출처가 확실하니 묻지 않고 잇는다'] },
+      d5: { anim: 'up', next: 'd6', html: () => dinnerPage({ tags: '<b>#함께먹음</b>', share: shareBox(['이네오', '정프로도']) }),
+        note: ['줄을 누른다', '결제 상세가 올라오고, 새로 보낸 친구 줄이 "받았어요" 아래로 떠오른다', '누가 얼마를 보냈는지 원래 결제에 쌓인다. 링크라 아직 안 보낸 사람은 "친구 1"로 보인다', '돈이 들어올 때마다 결제가 채워진다. 지금 앱에 없는 부분이다'] },
       d6: { anim: 'push', html: () => listPage(`
           <div class="day">12.06</div>
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
@@ -404,42 +406,43 @@ const S = {
           ${transferRow(true)}
           <div class="day">12.05</div>
           <div class="grp">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-60,000원', '받는 중 30,000원')}
-            <div class="sub"><span>이네오 · 21:10</span><span>+15,000원</span></div>
-            <div class="sub"><span>정프로도 · 22:41</span><span>+15,000원</span></div></div>
+            <div class="sub"><span>이네오<i>21:10</i></span><span>+15,000원</span></div>
+            <div class="sub"><span>정프로도<i>22:41</i></span><span>+15,000원</span></div></div>
           ${restRows}`),
-        note: ['하루 뒤 거래내역을 연다', '내역이 0.28초 동안 밀려 들어오고, 질문 버튼이 0.12초 뒤 떠오른다', '단톡에서 계좌로 그냥 보낸 15,000원 아래에 "화로상회에서 나눠 받은 돈인가요?" 버튼. 내 다른 계좌로 보낸 돈에도 묻는 버튼', '빵나누기 밖에서 온 돈은 출처를 모르니 묻는다. 금액이 똑같이 나눈 몫과 같아야 묻는 게 아니다(누가 더 먹었을 수 있다). 함께 먹었다고 답한 결제 뒤 며칠 안에 들어온 돈이면 묻고, 시트에서 답한 사람 수만큼(친구 3명) 받았거나 받은 돈이 다 차면 더 묻지 않는다. 빵나누기 버튼을 누르지 않았어도 사람 수 답은 이렇게 쓰인다. 내 계좌로 옮긴 돈도 앱이 단정하지 않고 묻는다(규칙 2)'] },
+        note: ['하루 뒤 거래내역을 연다', '내역이 밀려 들어오고, 묻는 버튼이 0.12초 뒤 떠오른다', '계좌로 그냥 보낸 15,000원 아래에 "화로상회에서 나눠 받은 돈인가요?"', '빵나누기 밖에서 온 돈은 출처를 모르니 묻는다. 함께 먹은 결제 뒤 며칠 안에 들어온 돈만 묻는다. 답한 사람 수만큼 받으면 더 묻지 않는다'] },
       d6s: { anim: 'dialog', html: () => S.D.states.d6.html() + `
         <div class="dim"></div>
         <div class="dialog"><h3>최춘식님이 보낸 15,000원,<br>화로상회 판교점에서<br>나눠 받은 돈인가요?</h3>
           <p>함께 드신 결제 다음 날 들어온 돈이라 여쭤봐요</p>
           <div class="row"><button class="btn gray" data-to="d6x">아니요</button><button class="btn hint" data-to="d7">맞아요</button></div></div>`,
-        note: ['AI 제안 버튼을 누른다', '뒤가 어두워지고 대화상자가 0.15초 동안 나타난다(지금 앱의 대화상자와 같은 모양)', '누가 보낸 얼마를 어느 결제에 이을지 한 문장으로 묻는다', '확실하면 묶고(빵나누기로 온 돈), 애매하면 묻고(함께 먹은 결제 뒤 들어온 돈), 모르면 짐작하지 않는다. 내 몫은 나눈 금액이 아니라 결제 금액에서 실제로 받은 돈을 뺀 값으로 센다'] },
+        note: ['AI 제안 버튼을 누른다', '대화상자가 0.15초 동안 나타난다(지금 앱과 같은 모양)', '누가 보낸 얼마를 어느 결제에 이을지 한 문장으로 묻는다', '확실하면 묶고, 애매하면 묻고, 모르면 짐작하지 않는다'] },
       d6x: { anim: 'fade', html: () => listPage(`
           <div class="day">12.06</div>
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
-          <div class="why morph" style="text-align:left;margin:0 0 6px">알려 주셔서 고마워요 · <span class="tl">다른 거래와 묶기</span></div>
+          <div class="why morph" style="text-align:left;margin:0 0 6px">알려 주셔서 고마워요<span class="tl">다른 거래와 묶기</span></div>
           ${transferRow(true)}
           <div class="day">12.05</div>
           <div class="grp">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-60,000원', '받는 중 30,000원')}
-            <div class="sub"><span>이네오 · 21:10</span><span>+15,000원</span></div>
-            <div class="sub"><span>정프로도 · 22:41</span><span>+15,000원</span></div></div>
+            <div class="sub"><span>이네오<i>21:10</i></span><span>+15,000원</span></div>
+            <div class="sub"><span>정프로도<i>22:41</i></span><span>+15,000원</span></div></div>
           ${restRows}`),
         note: ['[아니요]를 누른다', '대화상자가 닫히고 AI 제안 버튼이 사라진다', '입금은 그대로 남고, 나중에 직접 묶을 수 있게 [다른 거래와 묶기]만 둔다', '틀린 추정을 고친 뒤에는 다시 묻지 않는다'] },
       d7: { anim: 'fade', html: () => listPage(`
           <div class="day">12.06</div>
           ${transferRow(true)}
           <div class="day">12.05</div>
-          <div class="grp rise">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-15,000원', '내 몫 · 결제 60,000원').replace('<small>내 몫', '<small class="mine">내 몫')}
-            <div class="sub"><span>이네오 · 12.05</span><span>+15,000원</span></div>
-            <div class="sub"><span>정프로도 · 12.05</span><span>+15,000원</span></div>
-            <div class="sub"><span>최춘식 · 12.06</span><span>+15,000원</span></div></div>
+          <div class="grp rise">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-15,000원', '결제 60,000원 중 내 몫').replace('<small>결제', '<small class="mine">결제')}
+            <div class="sub"><span>이네오<i>12.05</i></span><span>+15,000원</span></div>
+            <div class="sub"><span>정프로도<i>12.05</i></span><span>+15,000원</span></div>
+            <div class="sub"><span>최춘식<i>12.06</i></span><span>+15,000원</span></div></div>
           ${restRows}`),
-        note: ['[맞아요]를 누른다', '대화상자가 닫히고, 최춘식의 입금이 결제 묶음 안으로 0.24초 동안 들어가며 금액이 -15,000원 "내 몫"으로 바뀐다', '결제와 받은 돈 세 건이 한 줄로 묶인다. 결제한 날(12.05)에 그대로 있고, 받은 날은 줄마다 적힌다. 오른쪽에는 내 몫 15,000원이 보인다', '실제로 나간 돈(결제 60,000원)을 같은 줄에 적어 통장 잔액과도 맞춰 볼 수 있게 했다(1·2차 테스트 반응)'] },
+        note: ['[맞아요]를 누른다', '입금이 결제 묶음 안으로 0.24초 동안 들어가고, 금액이 내 몫 -15,000원으로 바뀐다', '결제와 받은 돈 세 건이 한 줄로 묶인다. 받은 날은 줄마다 적힌다', '실제로 나간 60,000원도 같은 줄에 적어 통장 잔액과 맞춰 볼 수 있다(1·2차 테스트 반응)'] },
     },
   },
   C: {
     name: '2 · 매달 보내는 월세 (확장)',
-    q: '전세vs월세 계산기와 똑똑한 전세관리는 전체 탭 › 대출 아래에 있다. 대출이 없는 세입자는 그곳을 열 이유가 없다.',
+    q: '월세 내는 사람에게 계산기가 보이지 않는다',
+    pain: ['전세vs월세 계산기는 전체 탭 › 대출 아래에 있다', '대출이 없는 세입자는 그곳을 열 일이 없다'],
     order: ['c1', 'c2', 'c3', 'c3d', 'c4', 'c5', 'c6'],
     states: {
       c1: { anim: 'fade', html: () => amountPage('c2'),
@@ -463,8 +466,8 @@ const S = {
           <div class="chips"><button data-to="c4x">🏢 관리비</button><button data-to="c4x">💵 용돈</button><button data-to="c4x">🛒 생활비</button><button data-to="c4x">⇄ 내 돈 옮기기</button><button data-to="c4x">✏️ 직접 입력</button></div>
           <div class="row"><button class="btn" disabled>확인</button></div></div>`,
         note: ['[아니요]를 누른다', '분류 칩 시트가 0.26초 동안 올라온다 (빵나누기 [메모 선택]과 같은 모양)', '사용자가 직접 고른다', 'AI가 틀린 경우다. 한 번 누르면 끝나게 선택지를 미리 둔다'] },
-      c4: { anim: 'none', html: () => donePage(`<div class="memo set morph">🏠 월세 · 매달 25일</div><div class="why">이 분께 보낸 돈은 앞으로 월세로 기록해요 · <span class="tl">바꾸기</span></div>`, 'c5'),
-        note: ['[맞아요]를 누른다', '메모 칸이 0.22초 동안 "월세 · 매달 25일"로 채워진다', '완료 화면에는 메모만 남는다. 기능은 아직 권하지 않는다', '완료 화면은 확인하고 나가는 곳이다. 기능은 거래 상세의 버튼 자리에서 권한다'] },
+      c4: { anim: 'none', html: () => donePage(`<div class="memo set morph">🏠 매달 25일 월세</div><div class="why">이 분께 보낸 돈은 앞으로 월세로 기록해요<span class="tl">바꾸기</span></div>`, 'c5'),
+        note: ['[맞아요]를 누른다', '메모 칸이 0.22초 동안 "매달 25일 월세"로 채워진다', '완료 화면에는 메모만 남는다. 기능은 아직 권하지 않는다', '완료 화면은 확인하고 나가는 곳이다. 기능은 거래 상세의 버튼 자리에서 권한다'] },
       c4x: { anim: 'none', html: () => donePage(`<div class="memo set morph">🏢 관리비</div><div class="why">알려 주셔서 고마워요. 이 분께 보낸 돈은 관리비로 기록해요</div>`, ''),
         note: ['칩 하나를 누른다', '시트가 내려가고 메모 칸이 0.22초 동안 "관리비"로 채워진다', '기능은 권하지 않는다', '고친 뒤에는 권하지 않는다. 틀린 추천을 한 번 더 하는 것이 가장 큰 신뢰 손실이다'] },
       c5: { anim: 'up', html: () => `
@@ -472,7 +475,7 @@ const S = {
           <div class="body dt">
             <div class="dt-tag"><b>#월세</b></div>
             <h2>김무지</h2>
-            <div class="memo-line" style="color:var(--k)">월세 · 매달 25일 ✎</div>
+            <div class="memo-line" style="color:var(--k)">매달 25일 월세 ✎</div>
             <div class="hr"></div>
             <div class="r"><span>거래시간</span><span>2026.12.25 08:05:12</span></div>
             <div class="r"><span>거래구분</span><span>일반이체</span></div>
@@ -481,12 +484,11 @@ const S = {
             <div class="r"><span>거래 후 잔액</span><span>700,000원</span></div>
             <div class="r"><span>입금계좌</span><span>카카오뱅크 ··4321</span></div>
             <div class="lrow">\`김무지\` 검색하기</div>
-            <button class="obtn two rise d1 hint" data-to="c6">전세로 바꾸면 어떨까?<small>전세vs월세 계산기 · 이번 월세로 바로 계산</small></button>
-            <div class="why rise d1">월세로 확인한 이체라 보여요</div>
+            <button class="obtn rise d1 hint" data-to="c6">전세vs월세 계산하기</button>
           </div>
           ${detailFoot()}
         </div>`,
-        note: ['거래 상세를 연다', '상세가 0.3초 동안 아래에서 올라오고, 0.12초 뒤 버튼이 떠오른다', '늘 [1/N 빵나누기]가 있던 테두리 버튼 자리에 이 이체에 맞는 계산기 하나가 놓인다', '이미 있는 자리를 "목적에 맞게" 바꾼다. 월세를 1/N로 나눌 일은 드물다'] },
+        note: ['거래 상세를 연다', '상세가 0.3초 동안 아래에서 올라오고, 0.12초 뒤 버튼이 떠오른다', '[1/N 빵나누기]가 있던 테두리 버튼 자리에 전세vs월세 계산기가 놓인다', '이미 있는 자리를 목적에 맞게 바꾼다. 월세를 1/N로 나눌 일은 드물다. 버튼 모양과 글자 크기는 [1/N 빵나누기]와 같다'] },
       c6: { anim: 'push', html: () => `
         <div class="page">${status()}${bar('전세vs월세 계산기', '', '✕', '')}
           <div class="body">
@@ -522,6 +524,8 @@ function splitPicker() {
     ${big ? `<div class="stepper"><span>사람 수 (나 포함)</span><div><button data-step="-1" ${N <= 5 ? 'disabled' : ''}>−</button><b>${N}명</b><button data-step="1" ${N >= 30 ? 'disabled' : ''}>+</button></div></div>` : ''}
     ${N ? `<div class="each">똑같이 나누면 한 명당 <b>${PAY % N ? '약 ' : ''}${won(each())}</b>, 친구 ${N - 1}명에게 받아요</div>` : ''}`;
 }
+// 설명은 문장마다 줄을 나눠 읽기 쉽게
+const lines = t => t.split(/(?<=다)\. /).map(x => `<p>${x}</p>`).join('');
 const screen = document.getElementById('screen');
 const noteEl = document.getElementById('note');
 
@@ -543,14 +547,15 @@ function go(id) {
   noteEl.innerHTML = `
     <div class="sc">장면 ${sc.name}</div>
     <h2>${sc.q}</h2>
+    <ul class="pain">${sc.pain.map(t => `<li>${t}</li>`).join('')}</ul>
     <div class="steps">${sc.order.map((_, i) => `<span class="${idx < 0 || i <= idx ? 'on' : ''}"></span>`).join('')}</div>
     <div class="trio">
-      <div><b>사용자 행동</b><p>${act}</p></div>
-      <div><b>화면 변화 · 속도와 방식</b><p>${change}</p></div>
-      <div><b>결과</b><p>${result}</p></div>
-      <div class="why2"><b>설계 이유</b><p>${why}</p></div>
+      <div><b>사용자 행동</b>${lines(act)}</div>
+      <div><b>화면 변화 · 속도와 방식</b>${lines(change)}</div>
+      <div><b>결과</b>${lines(result)}</div>
+      <div class="why2"><b>설계 이유</b>${lines(why)}</div>
     </div>
-    <div class="nav">${s.next ? `<button class="next" id="next">${s.next === 'd4' ? '친구가 빵나누기로 돈을 보냈다' : '하루가 지났다'} ›</button>` : ''}<button id="restart">이 장면 처음부터</button></div>`;
+    <div class="nav">${s.next ? `<span class="tip">이 버튼을 눌러야 다음으로 넘어가요</span><button class="next" id="next">${s.next === 'd4' ? '친구가 빵나누기로 돈을 보냈다' : '하루가 지났다'}<b>›</b></button>` : ''}<button id="restart">이 장면 처음부터</button></div>`;
   document.getElementById('restart').onclick = () => go(sc.order[0]);
   if (s.next) document.getElementById('next').onclick = () => go(s.next);
 }
