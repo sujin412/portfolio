@@ -383,7 +383,7 @@ const S = {
       d1s: { anim: 'sheet', html: () => dinnerList(`<div class="aipill sm">${spark()}여럿이 함께 드셨나요?</div>`) + `
         <div class="dim"></div>
         <div class="sheet" id="split-sheet"><h3>여럿이 함께 드셨나요?</h3>
-          <p>몇 명이서 드셨는지 알려 주시면<br>돌려받을 돈을 챙겨 드려요.<br>답은 이 결제에만 표시돼요</p>
+          <p>몇 명이서 드셨는지 알려 주시면 돌려받을 돈을 챙겨 드려요. 답은 이 결제에만 표시돼요</p>
           ${splitPicker()}
           <div class="row"><button class="btn gray" data-to="d1x">혼자 먹었어요</button><button class="btn ${N === 4 ? 'hint' : ''}" ${N === 4 ? 'data-to="d2"' : N ? 'data-demo' : 'disabled'}>${N ? `${N}명이 나눠요` : '네, 함께요'}</button></div>
           <button class="stop">다음부터 묻지 않기</button>
