@@ -84,7 +84,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .share .tot{font-size:16px;font-weight:700;margin-bottom:8px}
 .share .p{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:var(--v)}
 .share .p em{font-style:normal;font-weight:600;color:var(--k)}
-.share .p.no span,.share .p.no em{color:var(--h);font-weight:500}
+.share .p.no span,.share .p.no em{color:var(--h);font-weight:400}
 
 /* 빵나누기 자리 (다시 그리지 않음) */
 .as-is{margin-top:26px;border:1.5px dashed var(--bd);border-radius:14px;padding:20px;background:var(--box)}
@@ -99,12 +99,12 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .day{font-size:13px;font-weight:700;margin:18px 0 2px}
 .tx{display:flex;justify-content:space-between;gap:12px;padding:10px 0}
 .tx .nm b{display:block;font-size:15.5px;font-weight:500}
-.tx .nm small{font-size:12.5px;color:var(--l)}
+.tx .nm small{display:block;margin-top:4px;font-size:12.5px;color:var(--l)}
 .tx .nm small u{color:var(--in);text-decoration:none;margin-left:5px}
 .tx .am{text-align:right;flex:none}
 .tx .am b{display:block;font-size:15.5px;font-weight:700}
 .tx .am b.in{color:var(--in)}
-.tx .am small{font-size:12.5px;color:var(--h)}
+.tx .am small{display:block;margin-top:4px;font-size:12.5px;color:var(--h)}
 .tx .am small.mine{color:var(--l)}
 .grp{padding-bottom:6px}
 .sub{display:flex;justify-content:space-between;font-size:13px;color:var(--l);padding:3px 0 3px 12px}
@@ -145,12 +145,12 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 /* 바텀시트 */
 .dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:5}
 .sheet{z-index:6}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:12px 20px 22px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:12px 20px 22px;text-align:center}
 .sheet:before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:#DDD;margin:0 auto 18px}
 .sheet h3{font-size:18px;font-weight:700;line-height:1.4}
-.sheet p{font-size:13.5px;color:var(--l);margin-top:6px;line-height:1.5}
+.sheet p{font-size:13px;color:var(--l);margin:6px 38px 0;line-height:1.5}
 .sheet .row{display:flex;gap:8px;margin-top:20px}
-.sheet .row .btn{height:52px}
+.sheet .row .btn{height:52px;font-size:15px}
 .sheet .stop{display:block;margin:16px auto 0;font-size:13px;color:var(--l)}
 .toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(40,40,40,.92);color:#fff;font-size:13px;padding:11px 16px;border-radius:12px;white-space:nowrap;z-index:9;animation:fade 200ms ease-out}
 .chips button.on{border-color:var(--k);font-weight:700}
@@ -162,7 +162,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .stepper button:disabled{color:var(--h)}
 .each{font-size:13.5px;color:var(--v);margin-top:12px}
 .each b{color:var(--in)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
 .chips button{padding:9px 13px;border-radius:999px;border:1px solid var(--bd);font-size:14px;background:#fff}
 
 /* 계산기 (실제: 회색 칸, 라벨 왼쪽, 값 오른쪽) */
