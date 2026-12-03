@@ -151,6 +151,10 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .sheet p{font-size:13px;color:var(--l);margin:6px 38px 0;line-height:1.5}
 .sheet .row{display:flex;gap:8px;margin-top:20px}
 .sheet .row .btn{height:52px;font-size:15px}
+.sheet .txbox{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--box);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px;text-align:left}
+.sheet .txbox span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--v)}
+.sheet .txbox b{flex:none;font-weight:700}
+.sheet .txbox b.in{color:var(--in)}
 .sheet .stop{display:block;margin:16px auto 0;font-size:13px;color:var(--l)}
 .toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(40,40,40,.92);color:#fff;font-size:13px;padding:11px 16px;border-radius:12px;white-space:nowrap;z-index:9;animation:fade 200ms ease-out}
 .chips button.on{border-color:var(--k);font-weight:700}
@@ -184,6 +188,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 /* 움직임: 실측 기준. 상세는 아래에서 올라옴(약 0.3초), 시트 0.26초, 옆으로 들어오는 화면 0.28초 */
 .anim-up .page{animation:up 300ms cubic-bezier(.2,.8,.2,1)}
 .anim-push .page{animation:push 280ms cubic-bezier(.2,.8,.2,1)}
+.anim-sheet .page .rise,.anim-sheet .page .pop-in,.anim-sheet .page .morph{animation:none}
 .anim-sheet .dim{animation:fade 200ms ease-out}
 .anim-sheet .sheet{animation:up 260ms cubic-bezier(.2,.8,.2,1)}
 .pop-in{animation:popin 360ms cubic-bezier(.3,1.6,.5,1) both}
@@ -328,10 +333,10 @@ const amountPage = (to, confirm = false) => `
     </div>
     <div class="foot"><button class="btn ${to ? 'hint' : ''}" ${to ? `data-to="${to}"` : ''}>다음</button></div>
   </div>`;
-const donePage = (middle, to) => `
+const donePage = (middle, to, still = false) => `
   <div class="page">${status()}
     <div class="body" style="display:flex;flex-direction:column">
-      <div class="done"><div class="ok pop-in">✓</div><h2 class="rise d1">김무지님에게<br><em>550,000원</em> 보냈어요</h2><div class="acct2 rise d1">카카오뱅크 ··4321 ›</div></div>
+      <div class="done"><div class="ok ${still ? '' : 'pop-in'}">✓</div><h2 class="${still ? '' : 'rise d1'}">김무지님에게<br><em>550,000원</em> 보냈어요</h2><div class="acct2 ${still ? '' : 'rise d1'}">카카오뱅크 ··4321 ›</div></div>
       <div class="center">${middle}</div>
     </div>
     <div class="adslot">광고 자리 · 지금 그대로 둠</div>
@@ -382,6 +387,7 @@ const S = {
         <div class="dim"></div>
         <div class="sheet" id="split-sheet"><h3>여럿이 함께 드셨나요?</h3>
           <p>몇 명이서 드셨는지 알려 주시면 돌려받을 돈을 챙겨 드려요. 답은 이 결제에만 표시돼요</p>
+          <div class="txbox"><span>화로상회 판교점</span><b class="">-60,000원</b></div>
           ${splitPicker()}
           <div class="row"><button class="btn gray" data-to="d1x">혼자 먹었어요</button><button class="btn ${N === 4 ? 'hint' : ''}" ${N === 4 ? 'data-to="d2"' : N ? 'data-demo' : 'disabled'}>${N ? `${N}명이 나눠요` : '네, 함께요'}</button></div>
           <button class="stop">다음부터 묻지 않기</button>
@@ -389,10 +395,10 @@ const S = {
         note: ['AI 제안 버튼을 누르고, 사람 수를 고른다', '바텀시트가 올라온다. 사람 수를 고르면 한 명당 금액과 버튼 글자가 바로 바뀐다. 5명 이상은 [−][+]로 정한다', '돌려받을 돈이 숫자로 먼저 보인다', '나눠 냈는지는 사용자만 안다. 그래서 권하기 전에 먼저 묻는다. 사람 수까지 받아 돌려받을 돈을 바로 보여 준다'] },
       d1x: { anim: 'none', html: () => dinnerList('', '<u>#혼자</u>'),
         note: ['[혼자 먹었어요]를 누른다', '시트가 내려가고 결제 줄에 #혼자가 붙는다', 'AI 제안 버튼이 사라지고 기능은 권하지 않는다', '답은 해시태그로만 남긴다. "다음부터 묻지 않기"는 사용자가 정한다'] },
-      d2: { anim: 'up', html: () => dinnerPage({ tags: '<b>#함께먹음</b>',
+      d2: { anim: 'up', html: () => dinnerPage({ tags: '<b>#더치페이</b>',
           btn: `<button class="obtn hint" data-to="d2b">1/N 빵나누기</button>
                 <div class="why rise d1" style="font-size:14px;color:var(--v)">똑같이 나누면 <b style="color:var(--in)">${won(each() * (N - 1))}</b>을 돌려받아요</div>` }),
-        note: ['[4명이 나눠요]를 누른다', '시트가 내려가며 이 결제의 상세가 올라온다. 제목 위에 #함께먹음이 붙고, 늘 있던 [1/N 빵나누기] 아래에 돌려받을 돈이 떠오른다', '버튼은 그대로다. 아래에 돌려받을 돈 한 줄만 더한다', '기능은 상세의 원래 버튼 자리에서 꺼낸다. 누가 더 먹었을 수 있어 "똑같이 나누면"을 붙인다'] },
+        note: ['[4명이 나눠요]를 누른다', '시트가 내려가며 이 결제의 상세가 올라온다. 제목 위에 #더치페이이 붙고, 늘 있던 [1/N 빵나누기] 아래에 돌려받을 돈이 떠오른다', '버튼은 그대로다. 아래에 돌려받을 돈 한 줄만 더한다', '기능은 상세의 원래 버튼 자리에서 꺼낸다. 누가 더 먹었을 수 있어 "똑같이 나누면"을 붙인다'] },
       d2b: { anim: 'push', html: () => `
         <div class="page">${status()}${bar('1/N 빵나누기', '', '‹', '취소')}
           <div class="body">
@@ -403,12 +409,12 @@ const S = {
           <div class="foot"><button class="btn hint" data-to="d3">링크 공유</button></div>
         </div>`,
         note: ['버튼을 누른다', '지금 앱의 빵나누기가 옆에서 밀려 들어온다', '금액, 사람 수, 나누는 방법, 링크 공유. 다른 은행 친구도 이미 된다', '잘 되어 있는 흐름은 다시 만들지 않는다. 설계는 이 앞(언제 꺼낼지)과 뒤(받은 돈을 어떻게 이을지)에만 한다'] },
-      d3: { anim: 'fade', next: 'd4', html: () => dinnerPage({ tags: '<b>#함께먹음</b>', share: shareBox([], 'rise') }),
+      d3: { anim: 'fade', next: 'd4', html: () => dinnerPage({ tags: '<b>#더치페이</b>', share: shareBox([], 'rise') }),
         note: ['링크 공유를 마치고 결제 상세로 돌아온다', '빵나누기 상세내역을 줄여 넣은 칸이 떠오른다', '이 결제에 "60,000원 / 4명"과 아직 안 보낸 친구가 붙는다', '지금은 요청을 보내도 원래 결제에 변화가 없다. 결제가 받을 돈을 기억하게 한다'] },
       d4: { anim: 'up', html: () => `
         <div class="page">${status()}
           <div class="body dt">
-            <div class="dt-tag"><b>#함께먹음</b></div>
+            <div class="dt-tag"><b>#더치페이</b></div>
             <h2>이네오</h2>
             <div class="memo-line">메모할 수 있어요 (최대 20자) ✎</div>
             <div class="hr"></div>
@@ -421,45 +427,46 @@ const S = {
           </div>
           ${detailFoot()}
         </div>`,
-        note: ['친구가 빵나누기 링크로 보낸 입금을 연다', '입금 상세가 올라오고, 결제로 가는 줄이 떠오른다', '입금에 #함께먹음과 "화로상회 판교점에서 나눠 받은 돈"이 붙는다', '지금은 어느 결제의 돈인지 표시가 없다. 빵나누기로 온 돈은 출처가 확실하니 묻지 않고 잇는다'] },
-      d5: { anim: 'up', next: 'd6', html: () => dinnerPage({ tags: '<b>#함께먹음</b>', share: shareBox(['이네오', '정프로도']) }),
+        note: ['친구가 빵나누기 링크로 보낸 입금을 연다', '입금 상세가 올라오고, 결제로 가는 줄이 떠오른다', '입금에 #더치페이과 "화로상회 판교점에서 나눠 받은 돈"이 붙는다', '지금은 어느 결제의 돈인지 표시가 없다. 빵나누기로 온 돈은 출처가 확실하니 묻지 않고 잇는다'] },
+      d5: { anim: 'up', next: 'd6', html: () => dinnerPage({ tags: '<b>#더치페이</b>', share: shareBox(['이네오', '정프로도']) }),
         note: ['줄을 누른다', '결제 상세가 올라오고, 새로 보낸 친구 줄이 떠오른다', '누가 얼마를 보냈는지 원래 결제에 쌓인다. 링크라 아직 안 보낸 사람은 "친구 1"로 보인다', '돈이 들어올 때마다 결제가 채워진다. 지금 앱에 없는 부분이다'] },
       d6: { anim: 'push', html: () => listPage(`
           <div class="day">12.06</div>
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
           <div class="aipill sm rise d1 hint" data-to="d6s">${spark()}화로상회에서 나눠 받은 돈인가요?</div>
           <div class="day">12.05</div>
-          ${tx('정프로도', '22:41<u>#함께먹음</u>', '+15,000원', '1,220,000원')}
-          ${tx('이네오', '21:10<u>#함께먹음</u>', '+15,000원', '1,205,000원')}
-          ${tx('화로상회 판교점', '19:42<u>#체크카드</u><u>#함께먹음</u>', '-60,000원', '1,190,000원')}
+          ${tx('정프로도', '22:41<u>#더치페이</u>', '+15,000원', '1,220,000원')}
+          ${tx('이네오', '21:10<u>#더치페이</u>', '+15,000원', '1,205,000원')}
+          ${tx('화로상회 판교점', '19:42<u>#체크카드</u><u>#더치페이</u>', '-60,000원', '1,190,000원')}
           ${restRows}`),
-        note: ['하루 뒤 거래내역을 연다', '내역이 밀려 들어오고, 묻는 버튼이 이어서 떠오른다. 빵나누기로 받은 두 건에는 이미 #함께먹음이 붙어 있다', '계좌로 그냥 보낸 15,000원 아래에 "화로상회에서 나눠 받은 돈인가요?"', '빵나누기 밖에서 온 돈은 출처를 모르니 묻는다. 함께 먹은 결제 뒤 며칠 안에 들어온 돈만 묻는다. 답한 사람 수만큼 받으면 더 묻지 않는다'] },
+        note: ['하루 뒤 거래내역을 연다', '내역이 밀려 들어오고, 묻는 버튼이 이어서 떠오른다. 빵나누기로 받은 두 건에는 이미 #더치페이이 붙어 있다', '계좌로 그냥 보낸 15,000원 아래에 "화로상회에서 나눠 받은 돈인가요?"', '빵나누기 밖에서 온 돈은 출처를 모르니 묻는다. 함께 먹은 결제 뒤 며칠 안에 들어온 돈만 묻는다. 답한 사람 수만큼 받으면 더 묻지 않는다'] },
       d6s: { anim: 'sheet', html: () => S.D.states.d6.html().replace(' rise d1 hint" data-to="d6s"', '"') + `
         <div class="dim"></div>
-        <div class="sheet"><h3>최춘식님이 보낸 15,000원,<br>화로상회 판교점에서 나눠 받은 돈인가요?</h3>
-          <p>함께 드신 결제 다음 날 들어온 돈이라 여쭤봐요</p>
+        <div class="sheet"><h3>나눠 받은 밥값인가요?</h3>
+          <p>12.05 화로상회 판교점 결제 다음 날 들어온 돈이라 여쭤봐요</p>
+          <div class="txbox"><span>최춘식</span><b class="in">+15,000원</b></div>
           <div class="row"><button class="btn gray" data-to="d6x">아니요</button><button class="btn hint" data-to="d7">맞아요</button></div>
           <button class="stop">다음부터 묻지 않기</button>
         </div>`,
-        note: ['AI 제안 버튼을 누른다', '바텀시트가 올라온다', '누가 보낸 얼마를 어느 결제에 이을지 한 문장으로 묻는다', '확실하면 묶고, 애매하면 묻고, 모르면 짐작하지 않는다'] },
+        note: ['AI 제안 버튼을 누른다', '바텀시트가 올라온다', '질문은 짧게, 어떤 입금인지는 아래 회색 칸에 보여 준다. 어느 결제 때문에 묻는지는 설명 한 줄에 적는다', '확실하면 묶고, 애매하면 묻고, 모르면 짐작하지 않는다'] },
       d6x: { anim: 'none', html: () => listPage(`
           <div class="day">12.06</div>
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
           <div class="day">12.05</div>
-          ${tx('정프로도', '22:41<u>#함께먹음</u>', '+15,000원', '1,220,000원')}
-          ${tx('이네오', '21:10<u>#함께먹음</u>', '+15,000원', '1,205,000원')}
-          ${tx('화로상회 판교점', '19:42<u>#체크카드</u><u>#함께먹음</u>', '-60,000원', '1,190,000원')}
+          ${tx('정프로도', '22:41<u>#더치페이</u>', '+15,000원', '1,220,000원')}
+          ${tx('이네오', '21:10<u>#더치페이</u>', '+15,000원', '1,205,000원')}
+          ${tx('화로상회 판교점', '19:42<u>#체크카드</u><u>#더치페이</u>', '-60,000원', '1,190,000원')}
           ${restRows}`),
         note: ['[아니요]를 누른다', '시트가 내려가고 AI 제안 버튼이 사라진다', '입금은 그대로 남는다', '틀린 추정을 고친 뒤에는 다시 묻지 않는다'] },
       d7: { anim: 'none', html: () => listPage(`
           <div class="day">12.06</div>
-          ${tx('최춘식', '09:12<u class="morph">#함께먹음</u>', '+15,000원', '1,235,000원')}
+          ${tx('최춘식', '09:12<u class="morph">#더치페이</u>', '+15,000원', '1,235,000원')}
           <div class="day">12.05</div>
-          ${tx('정프로도', '22:41<u>#함께먹음</u>', '+15,000원', '1,220,000원')}
-          ${tx('이네오', '21:10<u>#함께먹음</u>', '+15,000원', '1,205,000원')}
-          ${tx('화로상회 판교점', '19:42<u>#체크카드</u><u>#함께먹음</u>', '-60,000원', '1,190,000원')}
+          ${tx('정프로도', '22:41<u>#더치페이</u>', '+15,000원', '1,220,000원')}
+          ${tx('이네오', '21:10<u>#더치페이</u>', '+15,000원', '1,205,000원')}
+          ${tx('화로상회 판교점', '19:42<u>#체크카드</u><u>#더치페이</u>', '-60,000원', '1,190,000원')}
           ${restRows}`),
-        note: ['[맞아요]를 누른다', '시트가 내려가고, 입금 줄에 #함께먹음이 붙는다', '결제와 받은 돈 세 건이 같은 해시태그로 이어진다. 금액과 잔액은 그대로다', '거래내역은 통장 기록이라 금액을 바꾸지 않는다. 누가 얼마를 보냈는지는 결제 상세의 나눠 받기 칸에서 본다'] },
+        note: ['[맞아요]를 누른다', '시트가 내려가고, 입금 줄에 #더치페이이 붙는다', '결제와 받은 돈 세 건이 같은 해시태그로 이어진다. 금액과 잔액은 그대로다', '거래내역은 통장 기록이라 금액을 바꾸지 않는다. 누가 얼마를 보냈는지는 결제 상세의 나눠 받기 칸에서 본다'] },
     },
   },
   C: {
@@ -474,23 +481,24 @@ const S = {
         note: ['[다음]을 누른다', '키패드가 내려가고, 같은 화면에 받는 분에게 표기와 나에게 표기 칸이 나온다', '[다음]을 누르면 인증을 거쳐 이체된다', '지금 앱 그대로다'] },
       c3: { anim: 'fade', ai: 'c3', html: () => donePage(`<div class="memo rise d1">💬 메모입력..</div><br>${aiWait()}`, ''),
         note: ['아무것도 누르지 않는다', '메모 칸 아래에서 AI가 이체 기록을 살펴본 뒤, AI 제안 버튼이 떠오른다', '"월세로 보내셨나요?" 버튼 하나', '추정이니까 먼저 묻는다. 이 단계에서는 아직 기능을 권하지 않는다'] },
-      c3d: { anim: 'sheet', html: () => donePage(`<div class="memo">💬 메모입력..</div><br><div class="aipill">${spark()}월세로 보내셨나요?</div>`, '') + `
+      c3d: { anim: 'sheet', html: () => donePage(`<div class="memo">💬 메모입력..</div><br><div class="aipill">${spark()}월세로 보내셨나요?</div>`, '', true) + `
         <div class="dim"></div>
-        <div class="sheet"><h3>김무지님께 보낸 550,000원,<br>월세인가요?</h3>
+        <div class="sheet"><h3>월세로 보내셨나요?</h3>
           <p>9월부터 매달 25일, 같은 분께 같은 금액을 보냈어요</p>
+          <div class="txbox"><span>김무지</span><b class="">-550,000원</b></div>
           <div class="row"><button class="btn gray" data-to="c3x">아니요</button><button class="btn hint" data-to="c4">맞아요</button></div>
           <button class="stop">다음부터 묻지 않기</button>
         </div>`,
-        note: ['AI 제안 버튼을 누른다', '바텀시트가 올라온다', '왜 그렇게 짐작했는지 한 줄과 [아니요] [맞아요]', '추정의 근거를 밝히고 사용자에게 확인받는다'] },
-      c3x: { anim: 'sheet', html: () => donePage(`<div class="memo">💬 메모입력..</div>`, '') + `
+        note: ['AI 제안 버튼을 누른다', '바텀시트가 올라온다', '질문 아래에 왜 그렇게 짐작했는지 한 줄, 그 아래 회색 칸에 이 이체', '추정의 근거를 밝히고 사용자에게 확인받는다'] },
+      c3x: { anim: 'sheet', html: () => donePage(`<div class="memo">💬 메모입력..</div>`, '', true) + `
         <div class="dim"></div>
         <div class="sheet"><h3>무슨 돈이에요?</h3><p>알려 주시면 메모에 그대로 기록해요</p>
           <div class="chips"><button data-to="c4x">🏢 관리비</button><button data-to="c4x">💵 용돈</button><button data-to="c4x">🛒 생활비</button><button data-to="c4x">⇄ 내 돈 옮기기</button><button data-to="c4x">✏️ 직접 입력</button></div>
           <div class="row"><button class="btn" disabled>확인</button></div></div>`,
         note: ['[아니요]를 누른다', '분류 칩 시트가 올라온다', '사용자가 직접 고른다', 'AI가 틀린 경우다. 한 번 누르면 끝나게 선택지를 미리 둔다'] },
-      c4: { anim: 'none', html: () => donePage(`<div class="memo set morph">🏠 매달 25일 월세</div><div class="why">이 분께 보낸 돈은 앞으로 월세로 기록해요<span class="tl">바꾸기</span></div>`, 'c5'),
+      c4: { anim: 'none', html: () => donePage(`<div class="memo set morph">🏠 매달 25일 월세</div><div class="why">이 돈은 앞으로 월세로 기록해요<span class="tl">바꾸기</span></div>`, 'c5', true),
         note: ['[맞아요]를 누른다', '메모 칸이 "매달 25일 월세"로 채워진다', '완료 화면에는 메모만 남는다. 기능은 아직 권하지 않는다', '완료 화면은 확인하고 나가는 곳이다. 기능은 거래 상세의 버튼 자리에서 권한다'] },
-      c4x: { anim: 'none', html: () => donePage(`<div class="memo set morph">🏢 관리비</div>`, ''),
+      c4x: { anim: 'none', html: () => donePage(`<div class="memo set morph">🏢 관리비</div>`, '', true),
         note: ['칩 하나를 누른다', '시트가 내려가고 메모 칸이 "관리비"로 채워진다', '기능은 권하지 않는다', '고친 뒤에는 권하지 않는다. 틀린 추천을 한 번 더 하는 것이 가장 큰 신뢰 손실이다'] },
       c5: { anim: 'up', html: () => `
         <div class="page">${status()}
@@ -536,12 +544,13 @@ const S = {
         note: ['항공권을 결제하고 거래내역을 연다', '거래내역은 지금 앱 그대로다. AI가 결제를 살펴본 뒤, 항공권 결제 줄 바로 아래에 AI 제안 버튼이 떠오른다', '"해외로 떠나시나요?" 버튼 하나', '밥값과 같은 자리에서 묻는다. 항공권 결제만으로는 국내선인지 해외인지 알 수 없다'] },
       e1s: { anim: 'sheet', html: () => flightList(`<div class="aipill sm">${spark()}해외로 떠나시나요?</div>`) + `
         <div class="dim"></div>
-        <div class="sheet"><h3>하늘길항공에서 결제한 620,000원,<br>해외로 가는 항공권인가요?</h3>
+        <div class="sheet"><h3>해외로 가는 항공권인가요?</h3>
           <p>항공사에서 결제한 돈이라 여쭤봐요</p>
+          <div class="txbox"><span>하늘길항공</span><b class="">-620,000원</b></div>
           <div class="row"><button class="btn gray" data-to="e1x">아니요</button><button class="btn hint" data-to="e2">맞아요</button></div>
           <button class="stop">다음부터 묻지 않기</button>
         </div>`,
-        note: ['AI 제안 버튼을 누른다', '바텀시트가 올라온다', '해외로 가는 항공권인지 하나만 묻는다', '[아니요] [맞아요] 한 번으로 끝나게 질문을 하나로 줄인다. 해외로 가는지만 알면 외화통장을 권할 수 있다'] },
+        note: ['AI 제안 버튼을 누른다', '바텀시트가 올라온다', '질문은 짧게, 어떤 결제인지는 아래 회색 칸에 보여 준다. 이름이 길면 줄임표로 자른다', '[아니요] [맞아요] 한 번으로 끝나게 질문을 하나로 줄인다. 해외로 가는지만 알면 외화통장을 권할 수 있다'] },
       e1x: { anim: 'none', html: () => flightList(),
         note: ['[아니요]를 누른다', '시트가 내려가고 AI 제안 버튼이 사라진다', '기능은 권하지 않는다', '틀린 추천을 한 번 더 하지 않는다'] },
       e2: { anim: 'up', html: () => flightPage({ tags: '<b>#해외</b>',
