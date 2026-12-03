@@ -79,18 +79,13 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .ai-wait{display:inline-flex;align-items:center;gap:7px;margin-top:20px;font-size:13.5px;color:var(--h)}
 .ai-wait .spark{animation:spin 1.2s linear infinite}
 
-/* 나눠 받기 (실제 빵나누기 상세내역: "금액 / 사람 수", 파란 받은 돈 줄, 받았어요·안 받았어요, 빵 아이콘, 완료하기) */
-.share{margin-top:14px;border-top:1px solid var(--line);padding-top:16px}
-.share .tot{font-size:18px;font-weight:700;letter-spacing:-.2px}
-.share .got{font-size:13px;color:var(--in);margin-top:3px}
-.share .sec2{font-size:13px;font-weight:700;color:var(--l);margin:16px 0 4px}
-.share .p{display:flex;align-items:center;gap:12px;padding:6px 0}
-.share .av{width:36px;height:36px;border-radius:50%;background:#F1F1F1;display:grid;place-items:center;font-size:17px;flex:none}
-.share .av.me{background:#FFF4B8}
-.share .p div{flex:1}
-.share .p small{display:block;font-size:13px;color:var(--v)}
-.share .p b{font-size:15.5px;font-weight:700}
-.share .fin{font-size:12.5px;background:var(--box);border-radius:8px;padding:7px 11px;color:var(--k)}
+/* 나눠 받기 (실제 빵나누기 상세내역의 머리 "금액 / 사람 수"와 파란 받은 돈 줄만 가져오고, 목록은 이름-금액 한 줄씩) */
+.share{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.share .tot{font-size:16px;font-weight:700}
+.share .got{font-size:12.5px;color:var(--in);margin:2px 0 8px}
+.share .p{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:var(--v)}
+.share .p em{font-style:normal;font-weight:600;color:var(--k)}
+.share .p.no span,.share .p.no em{color:var(--h);font-weight:500}
 
 /* 빵나누기 자리 (다시 그리지 않음) */
 .as-is{margin-top:26px;border:1.5px dashed var(--bd);border-radius:14px;padding:20px;background:var(--box)}
@@ -181,8 +176,10 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .yn{display:flex;gap:6px}.yn i{font-style:normal;font-size:13px;border:1px solid var(--bd);border-radius:999px;padding:4px 10px;background:#fff}.yn i.on{border-color:var(--k)}
 
 /* 누를 곳 표시 (시연용, ?clean 이면 끔) */
-.hint{animation:pulse 1.4s ease-out infinite}
-.clean .hint{animation:none}
+.hint{position:relative}
+.hint::before{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(30,30,30,.18);box-shadow:0 0 0 1.5px rgba(30,30,30,.28);pointer-events:none;z-index:2;animation:tap 2s cubic-bezier(.2,.7,.3,1) infinite}
+.clean .hint::before{display:none}
+@keyframes tap{0%{transform:scale(.5);opacity:0}15%{transform:scale(.85);opacity:1}30%{transform:scale(.72);opacity:1}50%{transform:scale(.75);opacity:1}100%{transform:scale(1.8);opacity:0}}
 
 /* 움직임: 실측 기준. 상세는 아래에서 올라옴(약 0.3초), 시트 0.26초, 대화상자 0.15초, 옆으로 들어오는 화면 0.28초 */
 .anim-up .page{animation:up 300ms cubic-bezier(.2,.8,.2,1)}
@@ -226,9 +223,11 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .pain li{font-size:14px;line-height:1.5;color:var(--v)}
 .nav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
 .nav button{padding:9px 14px;border-radius:10px;background:var(--box);font-size:13px;font-weight:600}
-.nav button.next{background:var(--hot);color:#fff;padding:11px 16px;font-size:14px;animation:pulse 1.4s ease-out infinite}
+.nav button.next{background:var(--k);color:#fff;padding:11px 16px;font-size:14px;position:relative;overflow:hidden}
+.nav button.next::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);animation:sheen 2.6s ease-in-out infinite}
+@keyframes sheen{0%,45%{left:-60%}100%{left:130%}}
 .nav button.next b{display:inline-block;margin-left:4px;animation:nudge 1s ease-in-out infinite}
-.nav .tip{width:100%;font-size:12.5px;color:var(--hot);font-weight:600}
+.nav .tip{width:100%;font-size:12.5px;color:var(--l)}
 @keyframes nudge{50%{transform:translateX(4px)}}
 @media (max-width:420px){.phone{transform:scale(.9);transform-origin:top center;margin-bottom:-78px}}
 </style>
@@ -265,12 +264,12 @@ const detailFoot = (to) => `<div class="foot"><button class="btn navy share-i"><
 const aiWait = () => `<div class="ai-wait" data-ai>${spark()}이 거래를 살펴보고 있어요</div>`;
 // 나눠 받기: 실제 빵나누기 상세내역 모양을 결제 상세 안에 줄여 넣음. paid: 돈을 보낸 친구 이름(마지막 사람이 새로 들어옴)
 const shareBox = (paid, cls = '') => {
-  const who = (name, me, fresh, done) => `<div class="p ${fresh ? 'rise d1' : ''}"><span class="av ${me ? 'me' : ''}">🍞</span><div><small>${name}</small><b>15,000원</b></div>${done ? '' : '<span class="fin">완료하기</span>'}</div>`;
+  const row = (name, amt, no, fresh) => `<div class="p ${no ? 'no' : ''} ${fresh ? 'rise d1' : ''}"><span>${name}</span><em>${amt}</em></div>`;
   const left = 3 - paid.length;
   return `<div class="share ${cls}"><div class="tot">60,000원 / 4명</div>
     <div class="got">${paid.length + 1}명에게 ${(15000 * (paid.length + 1)).toLocaleString('ko-KR')}원 받았어요</div>
-    <div class="sec2">받았어요</div>${who('나(빵장)', true, false, true)}${paid.map((n, i) => who(n, false, paid.length > 1 && i === paid.length - 1, true)).join('')}
-    <div class="sec2">안 받았어요</div>${Array.from({ length: left }, (_, i) => who(`친구 ${i + 1}`, false, false, false)).join('')}</div>`;
+    ${row('나(빵장)', '15,000원')}${paid.map((n, i) => row(n, '15,000원', false, paid.length > 1 && i === paid.length - 1)).join('')}
+    ${Array.from({ length: left }, (_, i) => row(`친구 ${i + 1}`, '아직 안 받았어요', true)).join('')}</div>`;
 };
 
 // 장면 1: 식당 카드 결제 상세 (실제 카드 결제 상세 순서)
@@ -298,6 +297,27 @@ const dinnerPage = ({ tags = '', mid = '', share = '', btn = '' } = {}) => `
     ${detailFoot()}
   </div>`;
 
+// 장면 3: 항공권 결제 상세 (온라인 결제라 지도 없음)
+const flightPage = ({ tags = '', mid = '', btn = '' } = {}) => `
+  <div class="page">${status()}
+    <div class="body dt">
+      <div class="dt-tag"><b>#체크카드</b>${tags}</div>
+      <h2>하늘길항공</h2>
+      <div class="memo-line">메모할 수 있어요 (최대 20자) ✎</div>
+      <div class="hr"></div>
+      <div class="r"><span>거래시간</span><span>2026.12.10 13:05:22</span></div>
+      <div class="r"><span>거래구분</span><span>체크카드결제</span></div>
+      <div class="r b"><span>거래금액</span><span>-620,000원</span></div>
+      <div class="r"><span>거래 후 잔액</span><span>615,000원</span></div>
+      <div class="hr"></div>
+      <div class="r"><span>사용처</span><span>하늘길항공</span></div>
+      <div class="lrow">\`하늘길항공\` 검색하기</div>
+      ${mid}
+      ${btn || `<button class="obtn">1/N 빵나누기</button>`}
+    </div>
+    ${detailFoot()}
+  </div>`;
+
 const amountPage = (to) => `
   <div class="page">${status()}${bar('김무지', '카카오뱅크 ··4321', '‹', '취소')}
     <div class="body">
@@ -319,10 +339,10 @@ const donePage = (middle, to) => `
   </div>`;
 
 // 거래내역 (실제: 아이콘 없음). rows: HTML 문자열
-const listPage = (rows) => `
+const listPage = (rows, bal = '1,235,000원') => `
   <div class="page">${status()}${bar('생활통장', '', '‹', '⚙')}
     <div class="body">
-      <div class="acct"><small>카카오뱅크 ··1234</small><b>1,235,000원</b></div>
+      <div class="acct"><small>카카오뱅크 ··1234</small><b>${bal}</b></div>
       ${rows}
     </div>
     <div class="foot"><button class="btn navy wide">가져오기</button><button class="btn">이체하기</button></div>
@@ -379,7 +399,7 @@ const S = {
         </div>`,
         note: ['버튼을 누른다', '지금 앱의 빵나누기가 0.28초 동안 옆에서 밀려 들어온다', '금액, 사람 수, 나누는 방법, 링크 공유. 다른 은행 친구도 이미 된다', '잘 되어 있는 흐름은 다시 만들지 않는다. 설계는 이 앞(언제 꺼낼지)과 뒤(받은 돈을 어떻게 이을지)에만 한다'] },
       d3: { anim: 'fade', next: 'd4', html: () => dinnerPage({ tags: '<b>#함께먹음</b>', share: shareBox([], 'rise') }),
-        note: ['링크 공유를 마치고 결제 상세로 돌아온다', '빵나누기 상세내역과 같은 모양의 칸이 0.24초 동안 떠오른다', '이 결제에 "60,000원 / 4명"과 아직 안 보낸 친구가 붙는다', '지금은 요청을 보내도 원래 결제에 변화가 없다(녹화로 확인). 결제가 받을 돈을 기억하게 한다. 모양은 새로 만들지 않고 빵나누기 상세내역을 그대로 가져왔다'] },
+        note: ['링크 공유를 마치고 결제 상세로 돌아온다', '빵나누기 상세내역을 줄여 넣은 칸이 0.24초 동안 떠오른다', '이 결제에 "60,000원 / 4명"과 아직 안 보낸 친구가 붙는다', '지금은 요청을 보내도 원래 결제에 변화가 없다(녹화로 확인). 결제가 받을 돈을 기억하게 한다. 머리글("60,000원 / 4명"과 파란 받은 돈 줄)은 빵나누기 상세내역에서 가져왔다'] },
       d4: { anim: 'up', html: () => `
         <div class="page">${status()}
           <div class="body dt">
@@ -398,7 +418,7 @@ const S = {
         </div>`,
         note: ['친구가 빵나누기 링크로 보낸 입금을 연다', '입금 상세가 0.3초 동안 올라오고, 결제로 가는 줄이 떠오른다', '입금에 "화로상회 판교점에서 나눠 받은 돈"이 붙는다', '지금은 어느 결제의 돈인지 표시가 없다. 빵나누기로 온 돈은 출처가 확실하니 묻지 않고 잇는다'] },
       d5: { anim: 'up', next: 'd6', html: () => dinnerPage({ tags: '<b>#함께먹음</b>', share: shareBox(['이네오', '정프로도']) }),
-        note: ['줄을 누른다', '결제 상세가 올라오고, 새로 보낸 친구 줄이 "받았어요" 아래로 떠오른다', '누가 얼마를 보냈는지 원래 결제에 쌓인다. 링크라 아직 안 보낸 사람은 "친구 1"로 보인다', '돈이 들어올 때마다 결제가 채워진다. 지금 앱에 없는 부분이다'] },
+        note: ['줄을 누른다', '결제 상세가 올라오고, 새로 보낸 친구 줄이 떠오른다', '누가 얼마를 보냈는지 원래 결제에 쌓인다. 링크라 아직 안 보낸 사람은 "친구 1"로 보인다', '돈이 들어올 때마다 결제가 채워진다. 지금 앱에 없는 부분이다'] },
       d6: { anim: 'push', html: () => listPage(`
           <div class="day">12.06</div>
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
@@ -504,12 +524,52 @@ const S = {
         note: ['버튼을 누른다', '계산기가 0.28초 동안 밀려 들어오고, 월세 칸은 이번 이체 금액으로 미리 채워져 있다', '모르는 값(전세 대출금액, 금리)만 입력하면 된다', '이 계산기는 원래 전체 탭 › 대출 › 대출 관리 안에 있었다. 입력 칸 모양은 지금 계산기와 같다'] },
     },
   },
+  E: {
+    name: '3 · 항공권 결제 (확장)',
+    q: '여행 직전, 외화통장이 떠오르지 않는다',
+    pain: ['외화통장과 환전은 전체 탭 › 외환 아래에 있다', '항공권을 결제한 순간에도 앱은 아무것도 알려 주지 않는다'],
+    order: ['e0', 'e1', 'e1s', 'e2', 'e3'],
+    states: {
+      e0: { anim: 'fade', html: () => listPage(`
+          <div class="day">12.10</div>
+          ${tx('하늘길항공', '13:05<u>#체크카드</u>', '-620,000원', '615,000원', 'hint', 'data-to="e1"')}
+          ${tx('하루커피 판교역점', '08:31<u>#체크카드</u>', '-5,000원', '1,235,000원')}`, '615,000원'),
+        note: ['항공권을 결제하고, 거래내역에서 그 결제를 누른다', '지금 앱과 같다', '결제 상세가 열린다', '밥값과 같은 자리에서 시작한다. 목록에는 끼어들지 않는다'] },
+      e1: { anim: 'up', ai: 'e1', html: () => flightPage({ mid: aiWait() }),
+        note: ['아무것도 누르지 않는다', '상세가 0.3초 동안 올라온다. AI가 0.9초 동안 결제를 살펴본 뒤 AI 제안 버튼이 떠오른다', '"해외로 떠나시나요?" 버튼 하나', '국내선인지 해외인지, 어디로 가는지는 결제만으로 알 수 없다. 그래서 먼저 묻는다'] },
+      e1s: { anim: 'sheet', html: () => flightPage({ mid: `<div class="aipill">${spark()}해외로 떠나시나요?</div>` }) + `
+        <div class="dim"></div>
+        <div class="sheet"><h3>어디로 떠나시나요?</h3>
+          <p>알려 주시면 그 나라 돈을 미리 챙겨 드려요. 답은 이 결제에만 표시돼요</p>
+          <div class="chips"><button class="hint" data-to="e2">일본</button>${['미국', '베트남', '유럽', '다른 나라'].map(c => `<button data-demo="시연은 일본 기준이에요. 일본을 골라 주세요">${c}</button>`).join('')}</div>
+          <div class="row"><button class="btn gray" data-to="e1x">여행이 아니에요</button></div>
+          <button class="stop">다음부터 묻지 않기</button></div>`,
+        note: ['AI 제안 버튼을 누르고, 갈 나라를 고른다', '바텀시트가 0.26초 동안 올라온다', '나라 하나만 누르면 답이 된다. 시연은 일본 기준이다', '어떤 돈을 바꿀지는 나라를 알아야 정해진다. 한 번 누르면 끝나게 했다'] },
+      e1x: { anim: 'none', html: () => flightPage({ mid: `<div class="why morph" style="text-align:left">알려 주셔서 고마워요<span class="tl" data-to="e1">되돌리기</span></div>` }),
+        note: ['[여행이 아니에요]를 누른다', '시트가 내려간다', '기능은 권하지 않는다. 잘못 눌렀으면 [되돌리기]', '틀린 추천을 한 번 더 하지 않는다'] },
+      e2: { anim: 'none', html: () => flightPage({ tags: '<b>#일본여행</b>',
+          btn: `<button class="obtn hint" data-to="e3">엔화 미리 바꾸기</button>
+                <div class="why rise d1" style="font-size:14px;color:var(--v)">외화통장에서 바꾸면 <b style="color:var(--in)">환율 우대</b>를 받아요</div>` }),
+        note: ['[일본]을 누른다', '시트가 내려가고 제목 위에 #일본여행이 붙는다. [1/N 빵나누기] 자리에 [엔화 미리 바꾸기]가 놓인다', '버튼 아래 한 줄: 외화통장에서 바꾸면 환율 우대를 받아요', '공항에서 급하게 바꾸기 전에, 결제한 그 자리에서 알려 준다. 밥값·월세와 같은 버튼 자리를 쓴다'] },
+      e3: { anim: 'push', html: () => `
+        <div class="page">${status()}${bar('외화통장', '', '‹', '취소')}
+          <div class="body">
+            <div class="as-is"><b>지금 앱의 외화통장 환전 화면 그대로</b>
+              <ol><li>통화: 엔화(JPY)가 미리 골라져 있음</li><li>살 금액 입력</li><li>환율 우대 확인</li><li>환전</li></ol>
+              <small>외화통장이 없으면 같은 자리에서 만들기로 이어진다. 이 프로젝트에서는 다시 그리지 않는다</small></div>
+          </div>
+          <div class="foot"><button class="btn">엔화 사기</button></div>
+        </div>`,
+        note: ['버튼을 누른다', '외화통장 환전 화면이 0.28초 동안 옆에서 밀려 들어온다', '통화는 엔화로 미리 골라져 있다. 금액만 넣으면 된다', '잘 되어 있는 화면은 다시 그리지 않는다. 설계는 언제 꺼낼지에만 한다'] },
+    },
+  },
 };
 
 /* AI 결과: 0.9초 뒤 "살펴보는 중"과 바꾼다 */
 const AI_RESULT = {
   d1: `<div class="aipill rise hint" data-to="d1s">${spark()}여럿이 함께 드셨나요?</div>`,
   c3: `<div class="aipill rise hint" data-to="c3d">${spark()}월세로 보내셨나요?</div>`,
+  e1: `<div class="aipill rise hint" data-to="e1s">${spark()}해외로 떠나시나요?</div>`,
 };
 
 /* ---------- 그리기 ---------- */
@@ -555,7 +615,7 @@ function go(id) {
       <div><b>결과</b>${lines(result)}</div>
       <div class="why2"><b>설계 이유</b>${lines(why)}</div>
     </div>
-    <div class="nav">${s.next ? `<span class="tip">이 버튼을 눌러야 다음으로 넘어가요</span><button class="next" id="next">${s.next === 'd4' ? '친구가 빵나누기로 돈을 보냈다' : '하루가 지났다'}<b>›</b></button>` : ''}<button id="restart">이 장면 처음부터</button></div>`;
+    <div class="nav">${s.next ? `<span class="tip">아래 버튼을 눌러 다음으로 넘어가요</span><button class="next" id="next">${s.next === 'd4' ? '친구가 빵나누기로 돈을 보냈다' : '하루가 지났다'}<b>›</b></button>` : ''}<button id="restart">이 장면 처음부터</button></div>`;
   document.getElementById('restart').onclick = () => go(sc.order[0]);
   if (s.next) document.getElementById('next').onclick = () => go(s.next);
 }
@@ -563,7 +623,7 @@ function go(id) {
 screen.addEventListener('click', e => {
   if (e.target.closest('[data-demo]')) {
     screen.querySelector('.toast')?.remove();
-    const t = document.createElement('div'); t.className = 'toast'; t.textContent = '시연은 4명 기준이에요. 4명을 골라 주세요';
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = e.target.closest('[data-demo]').dataset.demo || '시연은 4명 기준이에요. 4명을 골라 주세요';
     screen.appendChild(t); setTimeout(() => t.remove(), 1800);
     return;
   }
