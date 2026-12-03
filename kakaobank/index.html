@@ -262,6 +262,7 @@ const bar = (t, sub = '', lt = '‹', rt = '') =>
   `<div class="bar"><span class="lt">${lt}</span><span class="t">${t}${sub ? `<small>${sub}</small>` : ''}</span><span class="rt">${rt}</span></div>`;
 const detailFoot = (to) => `<div class="foot"><button class="btn navy share-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg></button><button class="btn" ${to ? `data-to="${to}"` : ''}>확인</button></div>`;
 const aiWait = () => `<div class="ai-wait" data-ai>${spark()}이 거래를 살펴보고 있어요</div>`;
+const aiWaitRow = () => `<div class="ai-wait" data-ai style="margin:0 0 6px">${spark()}이 거래를 살펴보고 있어요</div>`;
 // 나눠 받기: 실제 빵나누기 상세내역 모양을 결제 상세 안에 줄여 넣음. paid: 돈을 보낸 친구 이름(마지막 사람이 새로 들어옴)
 const shareBox = (paid, cls = '') => {
   const row = (name, amt, no, fresh) => `<div class="p ${no ? 'no' : ''} ${fresh ? 'rise d1' : ''}"><span>${name}</span><em>${amt}</em></div>`;
@@ -357,6 +358,19 @@ const transferRow = (ask) => `
   ${tx('내 케이뱅크 계좌', '12:30', '-100,000원', '1,190,000원')}
   ${ask ? `<div class="aipill sm">${spark()}내 계좌로 옮긴 돈인가요?</div>` : ''}`;
 
+// 장면 1 거래내역: 묻는 건 목록의 해당 거래 줄 바로 아래에서 (한 화면에 하나, 가장 최근 거래에만)
+const dinnerList = (under = '', tag = '') => listPage(`
+  <div class="day">12.05</div>
+  ${tx('화로상회 판교점', `19:42<u>#체크카드</u>${tag}`, '-60,000원', '1,190,000원')}
+  ${under}
+  ${restRows}`);
+// 장면 3 거래내역
+const flightList = (under = '') => listPage(`
+  <div class="day">12.10</div>
+  ${tx('하늘길항공', '13:05<u>#체크카드</u>', '-620,000원', '615,000원')}
+  ${under}
+  ${tx('하루커피 판교역점', '08:31<u>#체크카드</u>', '-5,000원', '1,235,000원')}`, '615,000원');
+
 /* ---------- 장면 ---------- */
 // note: [사용자 행동, 화면 변화, 결과, 설계 이유]
 const S = {
@@ -364,16 +378,11 @@ const S = {
     name: '1 · 나눠 낸 밥값 (대표)',
     q: '나눠 낸 밥값이 통장에서 흩어진다',
     pain: ['결제 60,000원과 입금 15,000원 세 번이 따로 찍힌다', '빵나누기로 받아도 어느 결제의 돈인지 남지 않는다', '내가 쓴 돈은 안 보이고, 받은 돈은 수입처럼 보인다'],
-    order: ['d0', 'd1', 'd1s', 'd2', 'd2b', 'd3', 'd4', 'd5', 'd6', 'd6s', 'd7'],
+    order: ['d0', 'd1s', 'd2', 'd2b', 'd3', 'd4', 'd5', 'd6', 'd6s', 'd7'],
     states: {
-      d0: { anim: 'fade', html: () => listPage(`
-          <div class="day">12.05</div>
-          ${tx('화로상회 판교점', '19:42<u>#체크카드</u>', '-60,000원', '1,190,000원', 'hint', 'data-to="d1"')}
-          ${restRows}`),
-        note: ['어젯밤 결제한 식당 거래를 누른다', '지금 앱과 같다. 거래내역에는 아이콘 없이 이름, 시간, 해시태그, 금액, 잔액만 있다', '거래 상세가 열린다', '사용자가 이미 궁금해서 여는 화면에서 돕는다. 거래내역 목록에는 끼어들지 않는다'] },
-      d1: { anim: 'up', ai: 'd1', html: () => dinnerPage({ mid: aiWait() }),
-        note: ['아무것도 누르지 않는다', '상세가 아래에서 올라온다. AI가 결제를 살펴본 뒤 AI 제안 버튼이 떠오른다', '"여럿이 함께 드셨나요?" 버튼 하나', '[1/N 빵나누기] 버튼은 지금도 이 화면에 있다. 없는 것은 "지금이 필요한 순간"이라는 신호다. 버튼 모양은 모임통장의 "밀린 회비 바로 납부할까요?"와 같다'] },
-      d1s: { anim: 'sheet', html: () => dinnerPage({ mid: `<div class="aipill">${spark()}여럿이 함께 드셨나요?</div>` }) + `
+      d0: { anim: 'fade', ai: 'd0', html: () => dinnerList(aiWaitRow()),
+        note: ['어젯밤 결제를 보러 거래내역을 연다', '거래내역은 지금 앱 그대로다. AI가 결제를 살펴본 뒤, 식당 결제 줄 바로 아래에 AI 제안 버튼이 떠오른다', '"여럿이 함께 드셨나요?" 버튼 하나', '손이 가장 많이 닿는 곳은 거래내역이다. 그래서 묻는 건 여기서 한다. 목록이 시끄럽지 않게 한 화면에 하나, 가장 최근 거래에만 띄운다'] },
+      d1s: { anim: 'sheet', html: () => dinnerList(`<div class="aipill sm">${spark()}여럿이 함께 드셨나요?</div>`) + `
         <div class="dim"></div>
         <div class="sheet" id="split-sheet"><h3>여럿이 함께 드셨나요?</h3>
           <p>몇 명이서 드셨는지 알려 주시면 돌려받을 돈을 챙겨 드려요. 답은 이 결제에만 표시돼요</p>
@@ -382,12 +391,12 @@ const S = {
           <button class="stop">다음부터 묻지 않기</button>
         </div>`,
         note: ['AI 제안 버튼을 누르고, 사람 수를 고른다', '바텀시트가 올라온다. 사람 수를 고르면 한 명당 금액과 버튼 글자가 바로 바뀐다. 5명 이상은 [−][+]로 정한다', '돌려받을 돈이 숫자로 먼저 보인다. 시연은 4명 기준이다', '나눠 낼지는 사용자만 안다. 그래서 권하기 전에 먼저 묻는다. 소비 습관은 말로 꺼내지 않는다'] },
-      d1x: { anim: 'none', html: () => dinnerPage({ tags: '<b>#혼자</b>', mid: '' }),
-        note: ['[혼자 먹었어요]를 누른다', '시트가 내려가고 제목 위에 #혼자가 붙는다', 'AI 제안 버튼이 사라지고 기능은 권하지 않는다', '답은 해시태그로만 남긴다. "다음부터 묻지 않기"는 사용자가 정한다'] },
-      d2: { anim: 'none', html: () => dinnerPage({ tags: '<b>#함께먹음</b>',
+      d1x: { anim: 'none', html: () => dinnerList('', '<u>#혼자</u>'),
+        note: ['[혼자 먹었어요]를 누른다', '시트가 내려가고 결제 줄에 #혼자가 붙는다', 'AI 제안 버튼이 사라지고 기능은 권하지 않는다', '답은 해시태그로만 남긴다. "다음부터 묻지 않기"는 사용자가 정한다'] },
+      d2: { anim: 'up', html: () => dinnerPage({ tags: '<b>#함께먹음</b>',
           btn: `<button class="obtn hint" data-to="d2b">1/N 빵나누기</button>
                 <div class="why rise d1" style="font-size:14px;color:var(--v)">똑같이 나누면 <b style="color:var(--in)">${won(each() * (N - 1))}</b>을 돌려받아요</div>` }),
-        note: ['[4명이 나눠요]를 누른다', '제목 위에 #함께먹음이 붙는다. AI 제안 버튼 자리에 늘 있던 [1/N 빵나누기]가 오고, 아래에 돌려받을 돈이 떠오른다', '버튼은 그대로다. 아래에 돌려받을 돈 한 줄만 더한다', '빵나누기의 매력은 돈을 돌려받는 것이다. 그래서 설명 대신 금액을 보여 준다. 누가 더 먹었을 수 있어 "똑같이 나누면"을 붙인다'] },
+        note: ['[4명이 나눠요]를 누른다', '시트가 내려가며 이 결제의 상세가 올라온다. 제목 위에 #함께먹음이 붙고, 늘 있던 [1/N 빵나누기] 아래에 돌려받을 돈이 떠오른다', '버튼은 그대로다. 아래에 돌려받을 돈 한 줄만 더한다', '묻는 건 목록에서, 기능은 상세의 원래 자리에서 꺼낸다. 누가 더 먹었을 수 있어 "똑같이 나누면"을 붙인다'] },
       d2b: { anim: 'push', html: () => `
         <div class="page">${status()}${bar('1/N 빵나누기', '', '‹', '취소')}
           <div class="body">
@@ -423,7 +432,7 @@ const S = {
           <div class="day">12.06</div>
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
           <div class="aipill sm rise d1 hint" data-to="d6s">${spark()}화로상회에서 나눠 받은 돈인가요?</div>
-          ${transferRow(true)}
+          ${transferRow(false)}
           <div class="day">12.05</div>
           <div class="grp">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-60,000원', '받는 중 30,000원')}
             <div class="sub"><span>이네오<i>21:10</i></span><span>+15,000원</span></div>
@@ -439,7 +448,7 @@ const S = {
       d6x: { anim: 'fade', html: () => listPage(`
           <div class="day">12.06</div>
           ${tx('최춘식', '09:12', '+15,000원', '1,235,000원')}
-          ${transferRow(true)}
+          ${transferRow(false)}
           <div class="day">12.05</div>
           <div class="grp">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-60,000원', '받는 중 30,000원')}
             <div class="sub"><span>이네오<i>21:10</i></span><span>+15,000원</span></div>
@@ -448,7 +457,7 @@ const S = {
         note: ['[아니요]를 누른다', '대화상자가 닫히고 AI 제안 버튼이 사라진다', '입금은 그대로 남는다', '틀린 추정을 고친 뒤에는 다시 묻지 않는다'] },
       d7: { anim: 'fade', html: () => listPage(`
           <div class="day">12.06</div>
-          ${transferRow(true)}
+          ${transferRow(false)}
           <div class="day">12.05</div>
           <div class="grp rise">${tx('화로상회 판교점', '19:42<u>#함께먹음</u>', '-15,000원', '결제 60,000원 중 내 몫').replace('<small>결제', '<small class="mine">결제')}
             <div class="sub"><span>이네오<i>12.05</i></span><span>+15,000원</span></div>
@@ -527,27 +536,22 @@ const S = {
     name: '3 · 항공권 결제 (확장)',
     q: '여행 직전, 외화통장이 떠오르지 않는다',
     pain: ['외화통장과 환전은 전체 탭 › 외환 아래에 있다', '항공권을 결제한 순간에도 앱은 아무것도 알려 주지 않는다'],
-    order: ['e0', 'e1', 'e1s', 'e2', 'e3'],
+    order: ['e0', 'e1s', 'e2', 'e3'],
     states: {
-      e0: { anim: 'fade', html: () => listPage(`
-          <div class="day">12.10</div>
-          ${tx('하늘길항공', '13:05<u>#체크카드</u>', '-620,000원', '615,000원', 'hint', 'data-to="e1"')}
-          ${tx('하루커피 판교역점', '08:31<u>#체크카드</u>', '-5,000원', '1,235,000원')}`, '615,000원'),
-        note: ['항공권을 결제하고, 거래내역에서 그 결제를 누른다', '지금 앱과 같다', '결제 상세가 열린다', '밥값과 같은 자리에서 시작한다. 목록에는 끼어들지 않는다'] },
-      e1: { anim: 'up', ai: 'e1', html: () => flightPage({ mid: aiWait() }),
-        note: ['아무것도 누르지 않는다', '상세가 올라온다. AI가 결제를 살펴본 뒤 AI 제안 버튼이 떠오른다', '"해외로 떠나시나요?" 버튼 하나', '항공권 결제만으로는 국내선인지 해외인지 알 수 없다. 그래서 먼저 묻는다'] },
-      e1s: { anim: 'dialog', html: () => flightPage({ mid: `<div class="aipill">${spark()}해외로 떠나시나요?</div>` }) + `
+      e0: { anim: 'fade', ai: 'e0', html: () => flightList(aiWaitRow()),
+        note: ['항공권을 결제하고 거래내역을 연다', '거래내역은 지금 앱 그대로다. AI가 결제를 살펴본 뒤, 항공권 결제 줄 바로 아래에 AI 제안 버튼이 떠오른다', '"해외로 떠나시나요?" 버튼 하나', '밥값과 같은 자리에서 묻는다. 항공권 결제만으로는 국내선인지 해외인지 알 수 없다'] },
+      e1s: { anim: 'dialog', html: () => flightList(`<div class="aipill sm">${spark()}해외로 떠나시나요?</div>`) + `
         <div class="dim"></div>
         <div class="dialog"><h3>하늘길항공에서 결제한 620,000원,<br>해외로 가는 항공권인가요?</h3>
           <p>항공사에서 결제한 돈이라 여쭤봐요</p>
           <div class="row"><button class="btn gray" data-to="e1x">아니요</button><button class="btn hint" data-to="e2">맞아요</button></div></div>`,
         note: ['AI 제안 버튼을 누른다', '대화상자가 나타난다', '해외로 가는지 하나만 묻는다', '나라는 묻지 않는다. 외화통장은 만들고 난 뒤에 통화를 고르기 때문에, 앞에서 나라를 받아도 쓸 곳이 없다'] },
-      e1x: { anim: 'fade', html: () => flightPage(),
+      e1x: { anim: 'fade', html: () => flightList(),
         note: ['[아니요]를 누른다', '대화상자가 닫히고 AI 제안 버튼이 사라진다', '기능은 권하지 않는다', '틀린 추천을 한 번 더 하지 않는다'] },
-      e2: { anim: 'fade', html: () => flightPage({ tags: '<b>#해외</b>',
+      e2: { anim: 'up', html: () => flightPage({ tags: '<b>#해외</b>',
           btn: `<button class="obtn hint" data-to="e3">외화 미리 바꾸기</button>
                 <div class="why rise d1" style="font-size:14px;color:var(--v)">외화통장에서 바꾸면 <b style="color:var(--in)">환율 우대</b>를 받아요</div>` }),
-        note: ['[맞아요]를 누른다', '대화상자가 닫히고 제목 위에 #해외가 붙는다. [1/N 빵나누기] 자리에 [외화 미리 바꾸기]가 놓인다', '버튼 아래 한 줄: 외화통장에서 바꾸면 환율 우대를 받아요', '공항에서 급하게 바꾸기 전에, 결제한 그 자리에서 알려 준다. 밥값·월세와 같은 버튼 자리를 쓴다'] },
+        note: ['[맞아요]를 누른다', '대화상자가 닫히며 이 결제의 상세가 올라온다. 제목 위에 #해외가 붙고, [1/N 빵나누기] 자리에 [외화 미리 바꾸기]가 놓인다', '버튼 아래 한 줄: 외화통장에서 바꾸면 환율 우대를 받아요', '공항에서 급하게 바꾸기 전에, 결제한 그 자리에서 알려 준다. 밥값·월세와 같은 버튼 자리를 쓴다'] },
       e3: { anim: 'push', html: () => `
         <div class="page">${status()}${bar('외화통장', '', '‹', '취소')}
           <div class="body">
@@ -562,11 +566,11 @@ const S = {
   },
 };
 
-/* AI 결과: 이어서 "살펴보는 중"과 바꾼다 */
+/* AI 결과: 0.9초 뒤 "살펴보는 중"과 바꾼다 */
 const AI_RESULT = {
-  d1: `<div class="aipill rise hint" data-to="d1s">${spark()}여럿이 함께 드셨나요?</div>`,
+  d0: `<div class="aipill sm rise hint" data-to="d1s">${spark()}여럿이 함께 드셨나요?</div>`,
   c3: `<div class="aipill rise hint" data-to="c3d">${spark()}월세로 보내셨나요?</div>`,
-  e1: `<div class="aipill rise hint" data-to="e1s">${spark()}해외로 떠나시나요?</div>`,
+  e0: `<div class="aipill sm rise hint" data-to="e1s">${spark()}해외로 떠나시나요?</div>`,
 };
 
 /* ---------- 그리기 ---------- */
